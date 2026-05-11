@@ -52,8 +52,11 @@ const projects = allProjects
                 <img
                   src={project.data.thumbnail || project.data.image.src}
                   alt={project.data.image.alt}
+                  width="640"
+                  height="360"
                   class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-60"></div>
               </div>

@@ -130,7 +130,11 @@ const spotlightProjects = sortedProjects.filter((project) => project.data.featur
                     <img
                       src={project.data.image.src}
                       alt={project.data.image.alt}
+                      width="800"
+                      height="500"
                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent"></div>
                   </div>
@@ -200,8 +204,11 @@ const spotlightProjects = sortedProjects.filter((project) => project.data.featur
                   <img
                     src={project.data.thumbnail || project.data.image.src}
                     alt={project.data.image.alt}
+                    width="640"
+                    height="360"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-60"></div>
                   <div class="absolute top-4 left-4">

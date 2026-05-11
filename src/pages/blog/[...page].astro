@@ -97,8 +97,11 @@ const description =
                   <img
                     src={post.data.image}
                     alt={post.data.imageAlt || post.data.title}
+                    width="800"
+                    height="500"
                     class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     loading="lazy"
+                    decoding="async"
                   />
                 </a>
               )}

@@ -115,8 +115,12 @@ const schema = [
           <img
             src={image}
             alt={imageAlt || title}
+            width="1200"
+            height="630"
             class="w-full h-auto object-cover"
             loading="eager"
+            fetchpriority="high"
+            decoding="async"
           />
         </div>
       </Container>

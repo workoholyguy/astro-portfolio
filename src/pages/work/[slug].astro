@@ -151,7 +151,12 @@ const projectSnapshot = [
               <img
                 src={data.image.src}
                 alt={data.image.alt}
+                width="1200"
+                height="675"
                 class="w-full h-full object-cover"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
               />
             </div>
             <div class="absolute inset-x-8 -bottom-6 h-20 bg-gradient-primary opacity-20 blur-3xl -z-10 rounded-full"></div>
@@ -276,8 +281,11 @@ const projectSnapshot = [
                     <img
                       src={proj.data.thumbnail || proj.data.image.src}
                       alt={proj.data.image.alt}
+                      width="640"
+                      height="360"
                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <div class="p-4">
