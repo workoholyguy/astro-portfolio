@@ -1,4 +1,5 @@
 ---
+import type { MarkdownInstance } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
@@ -10,7 +11,9 @@ type GetStaticPaths = {
 };
 
 export async function getStaticPaths({ paginate }: GetStaticPaths) {
-  const allPosts = await Astro.glob<BlogFrontmatter>('./*.md');
+  const allPosts = Object.values(
+    import.meta.glob<MarkdownInstance<BlogFrontmatter>>('./*.md', { eager: true })
+  );
   return paginate(getPublishedPosts(allPosts), { pageSize: 6 });
 }
 
