@@ -1,72 +1,72 @@
 {
   "slug": "website-design",
   "name": "Website Design & Build",
-  "shortDescription": "Custom websites designed to convert visitors into customers and grow your business.",
-  "heroDescription": "Get a professional, custom-designed website that represents your brand, converts visitors into leads, and helps your business grow. We handle everything from design to launch.",
+  "shortDescription": "Custom small-business websites built to look credible, load fast, and turn visitors into leads.",
+  "heroDescription": "We design and build custom small-business websites for Georgia companies that need a stronger first impression, clearer service pages, and a site that helps more people call, book, or request a quote.",
   "icon": "layout",
   "deliverables": [
     {
-      "title": "Custom Design",
-      "description": "A unique design tailored to your brand, not a generic template"
+      "title": "Strategy & Sitemap",
+      "description": "A page plan built around your services, audience, and lead goals"
+    },
+    {
+      "title": "Custom Homepage & Key Pages",
+      "description": "A polished visual direction for the pages customers actually use"
     },
     {
       "title": "Mobile-First Development",
-      "description": "Responsive design that looks great on all devices"
+      "description": "A fast responsive build that works cleanly across phones, tablets, and desktops"
     },
     {
-      "title": "SEO Foundation",
-      "description": "Built-in SEO best practices for better search visibility"
+      "title": "Lead Capture Setup",
+      "description": "Contact, quote, or booking pathways that make the next step obvious"
     },
     {
-      "title": "Fast Loading Speed",
-      "description": "Optimized performance for better user experience and rankings"
+      "title": "SEO-Ready Structure",
+      "description": "On-page foundations for search visibility and local service discoverability"
     },
     {
-      "title": "Contact Forms",
-      "description": "Lead capture forms to convert visitors into customers"
-    },
-    {
-      "title": "Content Management",
-      "description": "Easy-to-update system so you can make changes yourself"
+      "title": "Launch QA & Handoff",
+      "description": "Testing, refinements, and guidance so you can manage the site confidently"
     }
   ],
   "whoItsFor": [
-    "Small businesses needing their first professional website",
-    "Service businesses wanting to attract more local customers",
-    "Companies with outdated websites that no longer represent their brand",
-    "Entrepreneurs launching a new business or product"
+    "Small businesses launching their first professional website",
+    "Service businesses that need clearer pages and stronger lead generation",
+    "Clinics and local practices that need a more trustworthy online presence",
+    "Owners who want a custom site without enterprise-level overhead"
   ],
   "process": [
     {
       "step": 1,
       "title": "Discovery",
-      "description": "We learn about your business, goals, and target audience"
+      "description": "We map your goals, key services, audience, and content gaps"
     },
     {
       "step": 2,
-      "title": "Design",
-      "description": "We create mockups and refine until you love it"
+      "title": "Design Direction",
+      "description": "We shape the homepage and core pages around trust and conversion"
     },
     {
       "step": 3,
       "title": "Build",
-      "description": "We develop your site with modern, fast technology"
+      "description": "We develop the site, connect forms, and polish responsive details"
     },
     {
       "step": 4,
       "title": "Launch",
-      "description": "We deploy, test, and hand over the keys"
+      "description": "We test, launch, and hand over the site with next-step guidance"
     }
   ],
   "pricingRange": {
     "from": 2500,
-    "to": 10000,
+    "to": 6500,
     "unit": "project"
   },
   "relatedServices": ["website-redesign", "local-seo", "maintenance-care"],
   "seo": {
-    "title": "Website Design & Build Services",
-    "description": "Professional website design and development for small businesses. Get a custom, fast-loading website that converts visitors into customers."
+    "title": "Website Design & Build | AVID TECH USA",
+    "description": "Custom website design and development for Georgia small businesses. Fast, credible websites built to generate leads and support growth."
   },
   "order": 1
 }

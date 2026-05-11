@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">S2M Cabinets portfolio mockup</title>
+  <desc id="desc">A premium cabinetry showroom website mockup with gallery tiles, a quote CTA, and warm neutral accents.</desc>
+  <defs>
+    <linearGradient id="s2m-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090c14"/>
+      <stop offset="55%" stop-color="#161a23"/>
+      <stop offset="100%" stop-color="#2d2119"/>
+    </linearGradient>
+    <linearGradient id="s2m-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c68f59"/>
+      <stop offset="100%" stop-color="#f3d0a5"/>
+    </linearGradient>
+    <radialGradient id="s2m-glow" cx="78%" cy="22%" r="44%">
+      <stop offset="0%" stop-color="#c68f59" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#c68f59" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#s2m-bg)"/>
+  <circle cx="1260" cy="170" r="300" fill="url(#s2m-glow)"/>
+  <rect x="118" y="108" width="1364" height="784" rx="34" fill="#0b1018" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
+  <rect x="118" y="108" width="1364" height="72" rx="34" fill="rgba(255,255,255,0.04)"/>
+  <circle cx="168" cy="144" r="9" fill="#ef6b72"/>
+  <circle cx="198" cy="144" r="9" fill="#efc65d"/>
+  <circle cx="228" cy="144" r="9" fill="#59d38b"/>
+  <text x="262" y="152" fill="#cad4e8" font-size="26" font-family="Arial, Helvetica, sans-serif">s2mcabinets.com</text>
+  <rect x="166" y="214" width="134" height="620" rx="28" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)"/>
+  <rect x="198" y="258" width="70" height="70" rx="20" fill="url(#s2m-accent)"/>
+  <rect x="198" y="366" width="70" height="14" rx="7" fill="#77829a"/>
+  <rect x="198" y="408" width="70" height="14" rx="7" fill="#77829a"/>
+  <rect x="198" y="450" width="70" height="14" rx="7" fill="#77829a"/>
+  <rect x="340" y="214" width="1092" height="178" rx="30" fill="#f2ebe1"/>
+  <text x="390" y="274" fill="#c68f59" font-size="24" font-family="Arial, Helvetica, sans-serif" letter-spacing="4">SHOWROOM WEBSITE</text>
+  <text x="390" y="336" fill="#171b23" font-size="58" font-weight="700" font-family="Arial, Helvetica, sans-serif">S2M Cabinets</text>
+  <text x="390" y="372" fill="#5a6272" font-size="28" font-family="Arial, Helvetica, sans-serif">Premium cabinetry presentation for quote requests and showroom visits.</text>
+  <rect x="1200" y="260" width="180" height="52" rx="26" fill="#171b23"/>
+  <text x="1240" y="294" fill="#ffffff" font-size="24" font-family="Arial, Helvetica, sans-serif">Visit Showroom</text>
+  <g transform="translate(340 430)">
+    <rect width="700" height="404" rx="30" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="42" y="54" fill="#ffffff" font-size="30" font-family="Arial, Helvetica, sans-serif">Kitchen gallery and remodel proof</text>
+    <rect x="42" y="88" width="286" height="128" rx="20" fill="#c7b299"/>
+    <rect x="346" y="88" width="312" height="128" rx="20" fill="#e4d4be"/>
+    <rect x="42" y="236" width="188" height="128" rx="20" fill="#9f734b"/>
+    <rect x="248" y="236" width="188" height="128" rx="20" fill="#ccb18e"/>
+    <rect x="454" y="236" width="204" height="128" rx="20" fill="#7b5940"/>
+  </g>
+  <g transform="translate(1074 430)">
+    <rect width="358" height="404" rx="30" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="40" y="54" fill="#ffffff" font-size="30" font-family="Arial, Helvetica, sans-serif">Lead-generation flow</text>
+    <rect x="40" y="92" width="278" height="62" rx="18" fill="#131a27"/>
+    <rect x="40" y="172" width="278" height="62" rx="18" fill="#131a27"/>
+    <rect x="40" y="252" width="278" height="62" rx="18" fill="#131a27"/>
+    <rect x="40" y="336" width="188" height="28" rx="14" fill="url(#s2m-accent)"/>
+  </g>
+</svg>

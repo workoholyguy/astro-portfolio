@@ -1,72 +1,72 @@
 {
   "slug": "speed-technical-seo",
   "name": "Speed & Technical SEO",
-  "shortDescription": "Make your website faster and fix technical issues hurting your rankings.",
-  "heroDescription": "Slow websites lose visitors and rank lower in search results. We optimize your site's performance, fix technical SEO issues, and improve your Core Web Vitals scores.",
+  "shortDescription": "Fix slow load times and technical issues that hurt rankings, usability, and conversions.",
+  "heroDescription": "If your website is slow, messy, or hard for search engines to crawl, we can clean it up. We audit the technical issues, prioritize the high-impact fixes, and implement the ones that make sense for your stack.",
   "icon": "zap",
   "deliverables": [
     {
-      "title": "Performance Audit",
-      "description": "Comprehensive analysis of speed bottlenecks"
+      "title": "Technical Audit",
+      "description": "A review of speed, indexing, crawl, and implementation issues hurting the site"
     },
     {
-      "title": "Image Optimization",
-      "description": "Compress and serve images in modern formats"
+      "title": "Core Web Vitals Improvements",
+      "description": "Fixes aimed at the bottlenecks affecting load speed and usability"
     },
     {
-      "title": "Code Optimization",
-      "description": "Minify CSS/JS and eliminate render-blocking resources"
-    },
-    {
-      "title": "Core Web Vitals",
-      "description": "Improve LCP, FID, and CLS scores"
+      "title": "Image & Asset Cleanup",
+      "description": "Optimization of media and front-end assets that are slowing down key pages"
     },
     {
       "title": "Technical SEO Fixes",
-      "description": "Fix crawl errors, broken links, and indexing issues"
+      "description": "Cleanup for broken links, metadata, indexing issues, and structural gaps"
     },
     {
-      "title": "Caching Setup",
-      "description": "Configure browser and server caching"
+      "title": "Code & Template Adjustments",
+      "description": "Targeted front-end or template changes where performance is being lost"
+    },
+    {
+      "title": "Before/After Reporting",
+      "description": "Benchmarks and notes so you can see what changed and why"
     }
   ],
   "whoItsFor": [
-    "Businesses with slow-loading websites",
-    "Sites penalized by Google's Core Web Vitals update",
-    "E-commerce stores losing sales due to speed",
-    "Anyone wanting better search rankings"
+    "Businesses with slow-loading sites on mobile or weak hosting setups",
+    "Teams planning SEO or ads that need a stronger technical foundation first",
+    "Stores and service sites losing users because pages feel heavy or broken",
+    "Owners who suspect technical issues are costing rankings or leads"
   ],
   "process": [
     {
       "step": 1,
       "title": "Audit",
-      "description": "We analyze performance and technical issues"
+      "description": "We review speed, crawl, and template issues across the site"
     },
     {
       "step": 2,
       "title": "Prioritize",
-      "description": "We identify quick wins and major fixes"
+      "description": "We separate quick wins from the fixes that need deeper work"
     },
     {
       "step": 3,
       "title": "Optimize",
-      "description": "We implement improvements systematically"
+      "description": "We implement the agreed fixes and tighten the technical details"
     },
     {
       "step": 4,
       "title": "Verify",
-      "description": "We measure improvements and document changes"
+      "description": "We benchmark the results and document the remaining opportunities"
     }
   ],
   "pricingRange": {
-    "from": 800,
-    "to": 2500,
+    "from": 750,
+    "to": 2200,
     "unit": "project"
   },
   "relatedServices": ["website-redesign", "local-seo", "maintenance-care"],
   "seo": {
-    "title": "Speed & Technical SEO Services",
-    "description": "Make your website faster and fix technical SEO issues. Professional optimization for better Core Web Vitals and search rankings."
+    "title": "Speed & Technical SEO | AVID TECH USA",
+    "description": "Speed optimization and technical SEO cleanup for websites with performance, crawl, or indexing problems."
   },
   "order": 6
 }

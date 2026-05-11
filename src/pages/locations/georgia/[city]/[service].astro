@@ -7,10 +7,22 @@ import GradientText from '../../../../components/ui/GradientText.astro';
 import Button from '../../../../components/ui/Button.astro';
 import RevealOnScroll from '../../../../components/motion/RevealOnScroll.astro';
 import Breadcrumbs from '../../../../components/seo/Breadcrumbs.astro';
-import { getAllCityServicePaths, getCityBySlug, getNearbyCities, getLocationBreadcrumbs, formatLocationTitle } from '../../../../utils/locations';
+import {
+  getAllCityServicePaths,
+  getCityBySlug,
+  getNearbyCities,
+  getLocationBreadcrumbs,
+  formatLocationTitle,
+} from '../../../../utils/locations';
 import { getLocationContent } from '../../../../utils/content-selector';
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { siteConfig } from '../../../../data/site-config';
+import {
+  serviceNode,
+  professionalServiceNode,
+  faqNode,
+  breadcrumbNode,
+} from '../../../../utils/seo';
 
 export async function getStaticPaths() {
   const paths = getAllCityServicePaths();
@@ -22,12 +34,17 @@ export async function getStaticPaths() {
 const { city: citySlug, service: serviceSlug } = Astro.params;
 const city = getCityBySlug(citySlug);
 const serviceEntry = await getEntry('services', serviceSlug);
+const serviceEntries = await getCollection('services');
 
 if (!city || !serviceEntry) {
   return Astro.redirect('/404');
 }
 
 const service = serviceEntry.data;
+const relatedServices = service.relatedServices.flatMap(relatedSlug => {
+  const match = serviceEntries.find(entry => entry.data.slug === relatedSlug);
+  return match ? [match] : [];
+});
 const nearbyCities = getNearbyCities(city.slug);
 const content = getLocationContent(city.slug, city.name, service.slug);
 const breadcrumbs = getLocationBreadcrumbs(city, service.name, service.slug);
@@ -39,47 +56,32 @@ const seo = {
   description: `${service.shortDescription} Serving businesses in ${city.name}, ${city.stateAbbr}. Get a professional website that attracts local customers.`,
 };
 
-// Schema markup for this page
-const serviceSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: `${service.name} in ${city.name}`,
-  description: seo.description,
-  provider: {
-    '@type': 'Organization',
-    name: siteConfig.name,
-    url: siteConfig.url,
-  },
-  areaServed: {
-    '@type': 'City',
-    name: city.name,
-    containedInPlace: {
-      '@type': 'State',
-      name: 'Georgia',
-    },
-  },
-  serviceType: service.name,
-};
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: content.faqs.map(faq => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer,
-    },
-  })),
-};
+const schemaNodes = [
+  serviceNode({
+    name: `${service.name} in ${city.name}, GA`,
+    description: seo.description,
+    url: `/locations/georgia/${city.slug}/${service.slug}/`,
+    priceRange: `From $${service.pricingRange.from}`,
+    areaServedName: city.name,
+    areaServedType: 'City',
+  }),
+  professionalServiceNode({
+    city: city.name,
+    state: 'Georgia',
+    stateAbbr: 'GA',
+    idSuffix: city.slug,
+  }),
+  faqNode(content.faqs),
+  breadcrumbNode(
+    breadcrumbs.map((b: { label: string; href: string }) => ({
+      name: b.label,
+      url: b.href,
+    }))
+  ),
+];
 ---
 
-<BaseLayout title={seo.title} description={seo.description}>
-  <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  </Fragment>
+<BaseLayout title={seo.title} description={seo.description} schema={schemaNodes}>
 
   <Section class="pt-32 pb-8">
     <Container>
@@ -88,13 +90,17 @@ const faqSchema = {
       <RevealOnScroll>
         <div class="max-w-3xl mb-12">
           <p class="text-accent-primary text-sm font-medium tracking-wider uppercase mb-4">
-            {service.name} Services
+            Serving {city.name} Businesses
           </p>
           <h1 class="text-4xl md:text-5xl font-bold mb-6">
-            <GradientText>{service.name}</GradientText> in {city.name}, {city.stateAbbr}
+            <GradientText>{service.name}</GradientText> for Businesses in {city.name}, {city.stateAbbr}
           </h1>
           <p class="text-text-muted text-lg leading-relaxed">
             {content.intro}
+          </p>
+          <p class="text-text-subtle text-sm leading-relaxed mt-4">
+            {siteConfig.name} serves businesses in {city.name} remotely across Georgia, so
+            this page reflects a service area we support rather than a staffed local office.
           </p>
         </div>
       </RevealOnScroll>
@@ -107,6 +113,30 @@ const faqSchema = {
           <Button href={`/services/${service.slug}`} variant="secondary" size="lg">
             Learn More About This Service
           </Button>
+          <Button href={`/locations/georgia/${city.slug}`} variant="secondary" size="lg">
+            View {city.name} Service Hub
+          </Button>
+        </div>
+      </RevealOnScroll>
+    </Container>
+  </Section>
+
+  <Section class="pb-8">
+    <Container size="sm">
+      <RevealOnScroll>
+        <div class="flex flex-wrap gap-3 text-sm">
+          <a href="/locations" class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            All Service Areas
+          </a>
+          <a href="/locations/georgia" class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            Georgia Hub
+          </a>
+          <a href={`/locations/georgia/${city.slug}`} class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            {city.name} Hub
+          </a>
+          <a href={`/services/${service.slug}`} class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            {service.name}
+          </a>
         </div>
       </RevealOnScroll>
     </Container>
@@ -238,7 +268,7 @@ const faqSchema = {
       <Container>
         <RevealOnScroll>
           <h2 class="text-2xl font-bold mb-6">
-            {service.name} in Nearby Cities
+            {service.name} for Nearby Georgia Cities
           </h2>
         </RevealOnScroll>
         <div class="flex flex-wrap gap-3">
@@ -257,43 +287,45 @@ const faqSchema = {
     </Section>
   )}
 
-  <Section class="pb-16">
-    <Container>
-      <RevealOnScroll>
-        <h2 class="text-2xl font-bold mb-6">Related Services</h2>
-      </RevealOnScroll>
-      <div class="flex flex-wrap gap-3">
-        {service.relatedServices.map((relatedSlug, index) => (
-          <RevealOnScroll delay={index * 50}>
-            <a
-              href={`/locations/georgia/${city.slug}/${relatedSlug}`}
-              class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors capitalize"
-            >
-              {relatedSlug.replace(/-/g, ' ')}
-            </a>
-          </RevealOnScroll>
-        ))}
-      </div>
-    </Container>
-  </Section>
+  {relatedServices.length > 0 && (
+    <Section class="pb-16">
+      <Container>
+        <RevealOnScroll>
+          <h2 class="text-2xl font-bold mb-6">Related Services for {city.name} Businesses</h2>
+        </RevealOnScroll>
+        <div class="flex flex-wrap gap-3">
+          {relatedServices.map((relatedService, index) => (
+            <RevealOnScroll delay={index * 50}>
+              <a
+                href={`/locations/georgia/${city.slug}/${relatedService.data.slug}`}
+                class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors"
+              >
+                {relatedService.data.name}
+              </a>
+            </RevealOnScroll>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  )}
 
   <Section class="pb-32">
     <Container size="sm">
       <RevealOnScroll>
         <GlassCard class="p-8 md:p-12 text-center">
           <h2 class="text-2xl md:text-3xl font-bold mb-4">
-            Ready for {service.name} in {city.name}?
+            Need {service.name} for Your {city.name} Business?
           </h2>
           <p class="text-text-muted mb-8 max-w-xl mx-auto">
-            Let's discuss your project and create something that helps your
-            {city.name} business grow. Free consultation, no obligation.
+            Let&apos;s map the right scope, timeline, and next step for your {city.name}
+            business. Free consultation, no obligation.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <Button href="/contact" variant="primary" size="lg">
               Get Your Free Quote
             </Button>
-            <Button href="/work" variant="secondary" size="lg">
-              See Our Work
+            <Button href={`/locations/georgia/${city.slug}`} variant="secondary" size="lg">
+              Explore {city.name} Services
             </Button>
           </div>
         </GlassCard>

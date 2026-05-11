@@ -10,6 +10,10 @@ interface Props {
   noindex?: boolean;
   publishedTime?: string;
   modifiedTime?: string;
+  /** URL of the previous page in a paginated series (e.g. /blog/2 → prev=/blog) */
+  prev?: string;
+  /** URL of the next page in a paginated series */
+  next?: string;
 }
 
 const {
@@ -21,19 +25,36 @@ const {
   noindex = false,
   publishedTime,
   modifiedTime,
+  prev,
+  next,
 } = Astro.props;
 
 const fullTitle = title.includes(siteConfig.name)
   ? title
   : `${title} | ${siteConfig.name}`;
 
-const canonicalUrl = canonical
-  ? new URL(canonical, siteConfig.url).href
-  : new URL(Astro.url.pathname, siteConfig.url).href;
+// Canonical: strip query string and trailing slash, normalize against siteConfig.url.
+// Trailing slash uses Astro's `trailingSlash: 'ignore'` so we keep canonical bare.
+function canonicalize(input: string | undefined): string {
+  const base = input ?? Astro.url.pathname;
+  const u = new URL(base, siteConfig.url);
+  u.search = '';
+  u.hash = '';
+  // strip trailing slash except for root
+  if (u.pathname.length > 1 && u.pathname.endsWith('/')) {
+    u.pathname = u.pathname.replace(/\/+$/, '');
+  }
+  return u.href;
+}
+
+const canonicalUrl = canonicalize(canonical);
 
 const ogImageUrl = ogImage.startsWith('http')
   ? ogImage
   : new URL(ogImage, siteConfig.url).href;
+
+const prevUrl = prev ? canonicalize(prev) : undefined;
+const nextUrl = next ? canonicalize(next) : undefined;
 ---
 
 <!-- Primary Meta Tags -->
@@ -41,6 +62,9 @@ const ogImageUrl = ogImage.startsWith('http')
 <meta name="title" content={fullTitle} />
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalUrl} />
+
+{prevUrl && <link rel="prev" href={prevUrl} />}
+{nextUrl && <link rel="next" href={nextUrl} />}
 
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 

@@ -1,0 +1,161 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import GradientText from '@/components/ui/GradientText.astro';
+
+type GetStaticPaths = {
+  paginate: any;
+};
+
+export async function getStaticPaths({ paginate }: GetStaticPaths) {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+  return paginate(posts, { pageSize: 6 });
+}
+
+interface PaginatedPage {
+  data: CollectionEntry<'blog'>[];
+  start: number;
+  end: number;
+  total: number;
+  currentPage: number;
+  lastPage: number;
+  url: { prev?: string; next?: string };
+}
+
+const { page } = Astro.props as { page: PaginatedPage };
+const isFirstPage = page.currentPage === 1;
+const title = isFirstPage
+  ? 'AVID TECH USA Blog'
+  : `AVID TECH USA Blog - Page ${page.currentPage}`;
+const description =
+  'Practical website strategy, redesign, SEO, and conversion articles for Georgia small businesses.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={isFirstPage ? '/blog' : `/blog/${page.currentPage}`}
+>
+  <section class="relative overflow-hidden py-24 md:py-28">
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute left-[12%] top-10 h-72 w-72 rounded-full bg-accent-primary/12 blur-3xl"></div>
+      <div class="absolute bottom-0 right-[10%] h-72 w-72 rounded-full bg-accent-orange/10 blur-3xl"></div>
+    </div>
+
+    <Container size="xl">
+      <div class="max-w-3xl">
+        <p class="mb-4 text-sm font-medium uppercase tracking-[0.24em] text-accent-primary">
+          AVID TECH USA Journal
+        </p>
+        <h1 class="mb-6 text-4xl font-bold leading-tight text-text md:text-6xl">
+          Advice for small businesses that need a better website, not more fluff.
+        </h1>
+        <p class="max-w-2xl text-lg leading-relaxed text-text-muted md:text-xl">
+          Clear explanations on redesigns, local SEO, performance, pricing, and
+          what actually helps a Georgia business turn visits into calls, forms,
+          and booked work.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <section class="pb-20">
+    <Container size="xl">
+      <div class="mb-8 flex flex-col gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-sm text-text-subtle">
+            {page.start + 1}-{page.end + 1} of {page.total} articles
+          </p>
+          <h2 class="mt-2 text-2xl font-semibold text-text">
+            Recent <GradientText>published posts</GradientText>
+          </h2>
+        </div>
+
+        <Button href="/contact" variant="secondary" size="sm">
+          Ask about your website
+        </Button>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {page.data.map((post) => {
+          const href = `/blog/${post.id}`;
+          const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            timeZone: 'UTC',
+          });
+
+          return (
+            <article class="group flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent-primary/40 hover:bg-white/[0.05]">
+              {post.data.image && (
+                <a href={href} class="mb-6 block overflow-hidden rounded-2xl border border-white/10">
+                  <img
+                    src={post.data.image}
+                    alt={post.data.imageAlt || post.data.title}
+                    width="800"
+                    height="500"
+                    class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              )}
+
+              <div class="mb-4 flex flex-wrap gap-2">
+                {post.data.tags.slice(0, 3).map((tag) => (
+                  <span class="rounded-full bg-accent-primary/10 px-3 py-1 text-xs font-medium text-accent-primary">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <p class="mb-3 text-sm text-text-subtle">{formattedDate}</p>
+
+              <h3 class="mb-3 text-2xl font-semibold leading-tight text-text">
+                <a href={href} class="transition-colors hover:text-accent-primary">
+                  {post.data.title}
+                </a>
+              </h3>
+
+              <p class="mb-6 flex-1 leading-relaxed text-text-muted">
+                {post.data.description}
+              </p>
+
+              <a
+                href={href}
+                class="inline-flex items-center gap-2 text-sm font-medium text-accent-primary transition-colors hover:text-accent-light"
+              >
+                Read article
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-text-subtle">
+          Page {page.currentPage} of {page.lastPage}
+        </p>
+
+        <div class="flex items-center gap-3">
+          {page.url.prev && (
+            <Button href={page.url.prev} variant="ghost" size="sm">
+              Newer posts
+            </Button>
+          )}
+          {page.url.next && (
+            <Button href={page.url.next} variant="secondary" size="sm">
+              Older posts
+            </Button>
+          )}
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

@@ -1,0 +1,11 @@
+/* TEAM */
+Studio: AVID TECH USA
+Site: https://avidtechusa.com
+Contact: omadjitov1 [at] icloud.com
+Location: Atlanta, Georgia, United States
+
+/* SITE */
+Last update: 2026-05-10
+Standards: HTML5, CSS3, ES2024
+Components: Astro, Tailwind CSS, React (islands)
+Hosting: Cloudflare Pages

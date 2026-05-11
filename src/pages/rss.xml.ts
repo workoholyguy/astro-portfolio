@@ -1,20 +1,26 @@
 import rss from '@astrojs/rss';
+import { getCollection } from 'astro:content';
 
-import { AppConfig } from '@/utils/AppConfig';
+import { siteConfig } from '@/data/site-config';
 
-export const get = () =>
-  rss({
-    // `<title>` field in output xml
-    title: AppConfig.title,
-    // `<description>` field in output xml
-    description: AppConfig.description,
-    // base URL for RSS <item> links
-    // SITE will use "site" from your project's astro.config.
-    site: import.meta.env.SITE,
-    // list of `<item>`s in output xml
-    // simple example: generate items for every md file in /src/pages
-    // see "Generating items" section for required frontmatter and advanced use cases
-    items: import.meta.glob('./**/*.md'),
-    // (optional) inject custom xml
+export const prerender = true;
+
+export const GET = async () => {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+
+  return rss({
+    title: `${siteConfig.name} Blog`,
+    description:
+      'Practical web design, SEO, and website strategy articles for Georgia small businesses.',
+    site: import.meta.env.SITE ?? siteConfig.url,
+    items: posts.map((post) => ({
+      title: post.data.title,
+      description: post.data.description,
+      pubDate: post.data.pubDate,
+      link: `/blog/${post.id}/`,
+    })),
     customData: `<language>en-us</language>`,
   });
+};

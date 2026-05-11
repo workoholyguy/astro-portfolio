@@ -1,72 +1,72 @@
 {
   "slug": "landing-pages",
   "name": "Landing Pages",
-  "shortDescription": "High-converting landing pages designed to capture leads and drive action.",
-  "heroDescription": "Need a focused page for a specific campaign, product, or promotion? We create conversion-optimized landing pages that turn visitors into leads and customers.",
+  "shortDescription": "Focused landing pages for ads, promotions, and single offers that need one clear conversion goal.",
+  "heroDescription": "When a homepage is too broad, a dedicated landing page can do the job better. We create focused pages for ads, service launches, seasonal offers, and lead-generation campaigns.",
   "icon": "target",
   "deliverables": [
     {
-      "title": "Conversion-Focused Design",
-      "description": "Every element designed to drive action"
+      "title": "Offer-Focused Layout",
+      "description": "A page structure built around one audience and one conversion goal"
     },
     {
-      "title": "Compelling Copy",
-      "description": "Persuasive messaging that speaks to your audience"
+      "title": "Messaging Framework",
+      "description": "Tighter copy direction for the promise, proof, and CTA sequence"
     },
     {
-      "title": "Lead Capture Forms",
-      "description": "Optimized forms that maximize conversions"
+      "title": "Lead Capture Setup",
+      "description": "Contact, quote, or booking forms aligned to the campaign goal"
     },
     {
-      "title": "A/B Testing Ready",
-      "description": "Built for testing and optimization"
+      "title": "Mobile Optimization",
+      "description": "A responsive build that keeps the conversion path clear on phones"
     },
     {
-      "title": "Analytics Integration",
-      "description": "Track performance and conversions"
+      "title": "Tracking Integration",
+      "description": "Basic analytics and conversion event setup for campaign visibility"
     },
     {
-      "title": "Fast Load Times",
-      "description": "Optimized for speed to reduce bounce rates"
+      "title": "Thank-You Flow",
+      "description": "A clean next-step experience after form completion or CTA click"
     }
   ],
   "whoItsFor": [
-    "Businesses running paid advertising campaigns",
-    "Companies launching new products or services",
-    "Businesses promoting special offers or events",
-    "Anyone needing a focused page for lead generation"
+    "Businesses running Google or social ad campaigns",
+    "Companies launching a new service, promotion, or event",
+    "Teams testing a focused offer before rebuilding the full site",
+    "Owners who need a cleaner lead-generation page than their homepage can provide"
   ],
   "process": [
     {
       "step": 1,
       "title": "Goal Setting",
-      "description": "We define the conversion goal and target audience"
+      "description": "We define the audience, offer, and exact action the page should drive"
     },
     {
       "step": 2,
-      "title": "Wireframe",
-      "description": "We map out the page structure and flow"
+      "title": "Structure",
+      "description": "We plan the order of sections, proof points, and CTA flow"
     },
     {
       "step": 3,
-      "title": "Design & Copy",
-      "description": "We create visuals and persuasive content"
+      "title": "Design & Build",
+      "description": "We produce the page and tighten the content for conversion"
     },
     {
       "step": 4,
       "title": "Launch & Track",
-      "description": "We deploy and set up conversion tracking"
+      "description": "We publish the page and verify the tracking is working"
     }
   ],
   "pricingRange": {
-    "from": 800,
-    "to": 2500,
+    "from": 900,
+    "to": 1800,
     "unit": "page"
   },
-  "relatedServices": ["website-design", "analytics-tracking", "local-seo"],
+  "relatedServices": ["website-design", "analytics-tracking", "brand-starter-kit"],
   "seo": {
-    "title": "Landing Page Design Services",
-    "description": "High-converting landing pages for campaigns and lead generation. Professional design focused on driving action and capturing leads."
+    "title": "Landing Pages | AVID TECH USA",
+    "description": "Landing page design and build for campaigns, offers, and lead generation. Focused pages for Georgia small businesses that need one clear conversion goal."
   },
   "order": 3
 }

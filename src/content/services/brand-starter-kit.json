@@ -1,72 +1,72 @@
 {
   "slug": "brand-starter-kit",
   "name": "Brand Starter Kit",
-  "shortDescription": "Get a professional logo, colors, and brand identity for your business.",
-  "heroDescription": "Starting fresh or need a brand refresh? We create a cohesive brand identity with logo, color palette, and typography that makes your business look professional and memorable.",
+  "shortDescription": "A practical brand starter kit for new businesses that need a clean visual identity before launch.",
+  "heroDescription": "If your business needs a cleaner logo, better color direction, and a simple brand system before the website goes live, we can put together a usable starter kit without turning it into a months-long branding exercise.",
   "icon": "palette",
   "deliverables": [
     {
-      "title": "Logo Design",
-      "description": "Professional logo with multiple variations"
+      "title": "Primary Logo Direction",
+      "description": "A polished logo concept refined into a practical main mark"
+    },
+    {
+      "title": "Alternate Lockups",
+      "description": "A few secondary arrangements for profile images, headers, or small placements"
     },
     {
       "title": "Color Palette",
-      "description": "Primary and secondary colors that work together"
+      "description": "Primary and support colors that work well on web and social surfaces"
     },
     {
-      "title": "Typography",
-      "description": "Font selections for headings and body text"
+      "title": "Typography Pairing",
+      "description": "Heading and body font recommendations for consistent communication"
     },
     {
-      "title": "Brand Guidelines",
-      "description": "Simple guide for consistent usage"
+      "title": "Lightweight Brand Sheet",
+      "description": "A simple guide for logo usage, colors, and typography"
     },
     {
-      "title": "Social Assets",
-      "description": "Profile images and cover photos"
-    },
-    {
-      "title": "File Package",
-      "description": "All files in formats you need (PNG, SVG, etc.)"
+      "title": "Export Package",
+      "description": "Website and social-ready files in the formats you actually need"
     }
   ],
   "whoItsFor": [
-    "New businesses without professional branding",
-    "Companies with outdated or inconsistent branding",
-    "Entrepreneurs launching their first venture",
-    "Anyone needing a cohesive visual identity"
+    "New businesses preparing for a first website launch",
+    "Owners using inconsistent DIY visuals across web and social profiles",
+    "Service businesses that need to look more established quickly",
+    "Small teams that need brand basics before investing in full web design"
   ],
   "process": [
     {
       "step": 1,
       "title": "Discovery",
-      "description": "We learn about your business and preferences"
+      "description": "We review your business, audience, references, and visual direction"
     },
     {
       "step": 2,
       "title": "Concepts",
-      "description": "We present 2-3 logo directions"
+      "description": "We present the direction and refine the strongest option"
     },
     {
       "step": 3,
       "title": "Refine",
-      "description": "We refine your chosen direction"
+      "description": "We tighten the chosen mark, colors, and typography system"
     },
     {
       "step": 4,
       "title": "Deliver",
-      "description": "We package all files and guidelines"
+      "description": "We package the assets and brand sheet for practical use"
     }
   ],
   "pricingRange": {
-    "from": 800,
-    "to": 2000,
+    "from": 900,
+    "to": 1800,
     "unit": "project"
   },
   "relatedServices": ["website-design", "landing-pages", "shopify-customization"],
   "seo": {
-    "title": "Brand Starter Kit Services",
-    "description": "Professional logo and brand identity design for small businesses. Get a cohesive visual identity that makes your business memorable."
+    "title": "Brand Starter Kit | AVID TECH USA",
+    "description": "Brand starter kits for small businesses that need a cleaner logo, colors, and typography before launch."
   },
   "order": 8
 }

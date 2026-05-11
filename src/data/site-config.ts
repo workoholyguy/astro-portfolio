@@ -9,12 +9,20 @@ export const siteConfig = {
   email: 'omadjitov1@icloud.com',
   phone: '(404) 496-7397',
 
-  // Location (primary)
+  // Location (primary HQ for LocalBusiness/ProfessionalService schema)
   location: {
     city: 'Atlanta',
     state: 'Georgia',
     stateAbbr: 'GA',
     country: 'United States',
+    // Atlanta city centroid; replace with exact HQ coords if/when public address is set
+    geo: {
+      latitude: 33.749,
+      longitude: -84.388,
+    },
+    postalCode: '30303',
+    // Leave streetAddress undefined for now (home-based studio)
+    streetAddress: undefined as string | undefined,
   },
 
   // Social links
@@ -30,7 +38,7 @@ export const siteConfig = {
       { label: 'Services', href: '/services' },
       { label: 'Work', href: '/work' },
       { label: 'Locations', href: '/locations' },
-      { label: 'Blog', href: '/posts' },
+      { label: 'Blog', href: '/blog' },
       { label: 'About', href: '/about' },
       { label: 'Contact', href: '/contact' },
     ],

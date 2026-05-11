@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Black Friday Deals portfolio mockup</title>
+  <desc id="desc">A multi-location retail website mockup showing daily pricing, locations, and social-driven promotion blocks.</desc>
+  <defs>
+    <linearGradient id="bfd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0813"/>
+      <stop offset="55%" stop-color="#1c1231"/>
+      <stop offset="100%" stop-color="#381432"/>
+    </linearGradient>
+    <linearGradient id="bfd-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff4f8f"/>
+      <stop offset="100%" stop-color="#ffc056"/>
+    </linearGradient>
+    <radialGradient id="bfd-glow" cx="78%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#ff4f8f" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ff4f8f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bfd-bg)"/>
+  <circle cx="1260" cy="180" r="320" fill="url(#bfd-glow)"/>
+  <rect x="118" y="108" width="1364" height="784" rx="34" fill="#0e0d17" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
+  <rect x="118" y="108" width="1364" height="72" rx="34" fill="rgba(255,255,255,0.04)"/>
+  <circle cx="168" cy="144" r="9" fill="#ef6b72"/>
+  <circle cx="198" cy="144" r="9" fill="#efc65d"/>
+  <circle cx="228" cy="144" r="9" fill="#59d38b"/>
+  <text x="262" y="152" fill="#d7d3eb" font-size="26" font-family="Arial, Helvetica, sans-serif">blackfridaydealstores.com</text>
+  <rect x="164" y="214" width="1268" height="200" rx="30" fill="url(#bfd-accent)"/>
+  <text x="214" y="274" fill="#f7efff" font-size="24" font-family="Arial, Helvetica, sans-serif" letter-spacing="4">MULTI-LOCATION RETAIL</text>
+  <text x="214" y="338" fill="#ffffff" font-size="60" font-weight="700" font-family="Arial, Helvetica, sans-serif">Black Friday Deals</text>
+  <text x="214" y="376" fill="#ffe6be" font-size="28" font-family="Arial, Helvetica, sans-serif">Daily pricing, store discovery, and social-first promotions for bin-store shoppers.</text>
+  <g transform="translate(164 448)">
+    <rect width="430" height="386" rx="30" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="40" y="56" fill="#ffffff" font-size="30" font-family="Arial, Helvetica, sans-serif">Daily price ladder</text>
+    <rect x="40" y="94" width="350" height="58" rx="18" fill="#1c1630"/>
+    <rect x="40" y="168" width="350" height="58" rx="18" fill="#1c1630"/>
+    <rect x="40" y="242" width="350" height="58" rx="18" fill="#1c1630"/>
+    <rect x="40" y="316" width="208" height="24" rx="12" fill="url(#bfd-accent)"/>
+  </g>
+  <g transform="translate(628 448)">
+    <rect width="400" height="386" rx="30" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="40" y="56" fill="#ffffff" font-size="30" font-family="Arial, Helvetica, sans-serif">Store locations</text>
+    <rect x="40" y="94" width="320" height="18" rx="9" fill="#ff4f8f"/>
+    <rect x="40" y="138" width="280" height="18" rx="9" fill="#9380b4"/>
+    <rect x="40" y="182" width="300" height="18" rx="9" fill="#9380b4"/>
+    <rect x="40" y="226" width="252" height="18" rx="9" fill="#9380b4"/>
+    <rect x="40" y="270" width="286" height="18" rx="9" fill="#9380b4"/>
+  </g>
+  <g transform="translate(1062 448)">
+    <rect width="370" height="386" rx="30" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="40" y="56" fill="#ffffff" font-size="30" font-family="Arial, Helvetica, sans-serif">Social and gallery proof</text>
+    <rect x="40" y="94" width="122" height="122" rx="20" fill="#2a1737"/>
+    <rect x="178" y="94" width="152" height="122" rx="20" fill="#412049"/>
+    <rect x="40" y="234" width="290" height="84" rx="22" fill="rgba(255,79,143,0.18)"/>
+  </g>
+</svg>

@@ -4,86 +4,115 @@ import Button from '@/components/ui/Button.astro';
 import GradientText from '@/components/ui/GradientText.astro';
 ---
 
-<section class="relative min-h-[100vh] flex items-center bg-surface overflow-hidden" id="hero">
-  <!-- Animated gradient orbs -->
+<section class="relative min-h-[100svh] flex items-center bg-surface overflow-hidden" id="hero">
   <div class="hero-orb hero-orb-1 absolute w-[600px] h-[600px] rounded-full blur-[120px] opacity-0"></div>
   <div class="hero-orb hero-orb-2 absolute w-[500px] h-[500px] rounded-full blur-[100px] opacity-0"></div>
   <div class="hero-orb hero-orb-3 absolute w-[400px] h-[400px] rounded-full blur-[80px] opacity-0"></div>
 
-  <!-- Subtle grid pattern -->
   <div class="absolute inset-0 bg-[url('/assets/images/grid.svg')] opacity-[0.03]"></div>
 
-  <!-- Animated lines -->
   <div class="hero-lines absolute inset-0 overflow-hidden opacity-0">
     <div class="hero-line absolute h-[1px] bg-gradient-to-r from-transparent via-accent-primary/20 to-transparent"></div>
     <div class="hero-line absolute h-[1px] bg-gradient-to-r from-transparent via-accent-orange/20 to-transparent"></div>
   </div>
 
   <Container size="xl" class="relative z-10 py-20 md:py-28">
-    <div class="max-w-4xl">
-      <!-- Tagline -->
-      <p class="hero-tagline text-accent-primary text-sm font-medium tracking-wider uppercase mb-6 opacity-0 translate-y-8">
-        Web Design & Development
-      </p>
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,420px)]">
+      <div class="max-w-4xl">
+        <p class="hero-tagline text-accent-primary text-sm font-medium tracking-[0.22em] uppercase mb-6 opacity-0 translate-y-8">
+          Atlanta-based web design for Georgia small businesses
+        </p>
 
-      <!-- Main headline - split into words for animation -->
-      <h1 class="text-display-xl md:text-display-2xl text-text mb-8">
-        <span class="hero-word inline-block opacity-0 translate-y-12">We</span>
-        <span class="hero-word inline-block opacity-0 translate-y-12">build</span>
-        <span class="hero-word inline-block opacity-0 translate-y-12">websites</span>
-        <span class="hero-word inline-block opacity-0 translate-y-12">that</span>
-        <br class="hidden md:block" />
-        <span class="hero-word-gradient inline-block opacity-0 translate-y-12">
-          <GradientText>grow your business</GradientText>
-        </span>
-      </h1>
+        <h1 class="text-display-xl md:text-display-2xl text-text mb-8">
+          <span class="hero-word inline-block opacity-0 translate-y-12">Custom</span>
+          <span class="hero-word inline-block opacity-0 translate-y-12">websites</span>
+          <span class="hero-word inline-block opacity-0 translate-y-12">for</span>
+          <span class="hero-word inline-block opacity-0 translate-y-12">Georgia</span>
+          <span class="hero-word inline-block opacity-0 translate-y-12">small</span>
+          <span class="hero-word inline-block opacity-0 translate-y-12">businesses</span>
+          <br class="hidden md:block" />
+          <span class="hero-word-gradient inline-block opacity-0 translate-y-12">
+            <GradientText>that need more leads and credibility.</GradientText>
+          </span>
+        </h1>
 
-      <!-- Subheadline -->
-      <p class="hero-subhead text-xl md:text-2xl text-text-muted leading-relaxed mb-10 max-w-2xl opacity-0 translate-y-8">
-        Professional web design for small businesses in Georgia.
-        Get more leads, faster load times, and a website that actually works.
-      </p>
+        <p class="hero-subhead text-xl md:text-2xl text-text-muted leading-relaxed mb-10 max-w-3xl opacity-0 translate-y-8">
+          AVID TECH USA designs and builds fast, mobile-first websites for service
+          businesses, clinics, and growing local brands across Georgia.
+        </p>
 
-      <!-- CTA Buttons -->
-      <div class="hero-cta flex flex-col sm:flex-row gap-4 mb-14 opacity-0 translate-y-8">
-        <Button href="/contact" variant="primary" size="lg" class="hero-btn-primary group">
-          <span>Get a Free Quote</span>
-          <svg class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </Button>
-        <Button href="/work" variant="secondary" size="lg" class="hero-btn-secondary">
-          See Our Work
-        </Button>
+        <div class="hero-cta flex flex-col sm:flex-row gap-4 mb-10 opacity-0 translate-y-8">
+          <Button href="/contact" variant="primary" size="lg" class="hero-btn-primary group">
+            <span>Start Your Project</span>
+            <svg class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </Button>
+          <Button href="/services" variant="secondary" size="lg" class="hero-btn-secondary">
+            Explore Services
+          </Button>
+        </div>
+
+        <div class="hero-trust grid gap-4 text-sm text-text-muted opacity-0 sm:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-4 backdrop-blur-sm">
+            <p class="text-text font-medium mb-1">Built for small-business sales</p>
+            <p>Clear offers, service pages, and CTAs that help people call, book, or request a quote.</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-4 backdrop-blur-sm">
+            <p class="text-text font-medium mb-1">Fast, SEO-ready development</p>
+            <p>Mobile-first builds with solid technical foundations and room to grow.</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-4 backdrop-blur-sm">
+            <p class="text-text font-medium mb-1">Clear starting pricing</p>
+            <p>Full website projects typically start at $2,500, with smaller scopes available.</p>
+          </div>
+        </div>
       </div>
 
-      <!-- Trust indicators -->
-      <div class="hero-trust flex flex-wrap items-center gap-8 text-sm text-text-muted opacity-0">
-        <div class="flex items-center gap-2">
-          <div class="w-2 h-2 rounded-full bg-accent-primary animate-pulse"></div>
-          <span>Local businesses</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <div class="w-2 h-2 rounded-full bg-accent-primary animate-pulse" style="animation-delay: 0.2s"></div>
-          <span>Healthcare clinics</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <div class="w-2 h-2 rounded-full bg-accent-primary animate-pulse" style="animation-delay: 0.4s"></div>
-          <span>E-commerce brands</span>
+      <div class="hero-panel opacity-0 translate-y-8">
+        <div class="glass-card-static rounded-3xl border border-white/10 p-8">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-primary/15 text-accent-primary">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-medium uppercase tracking-[0.2em] text-accent-primary">
+                Small-business web partner
+              </p>
+              <p class="text-text-subtle text-sm">Website builds, redesigns, landing pages, SEO foundations, and care plans.</p>
+            </div>
+          </div>
+
+          <div class="space-y-4 border-y border-white/10 py-6">
+            <div class="flex items-start gap-3">
+              <div class="mt-1 h-2.5 w-2.5 rounded-full bg-accent-primary"></div>
+              <p class="text-text-muted">Best fit for Georgia service businesses, clinics, and small teams that need a more credible online presence.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="mt-1 h-2.5 w-2.5 rounded-full bg-accent-orange"></div>
+              <p class="text-text-muted">Custom design, mobile-first development, local SEO foundations, and a direct path for leads to reach you.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="mt-1 h-2.5 w-2.5 rounded-full bg-accent-primary"></div>
+              <p class="text-text-muted">Optional monthly care, landing pages, analytics setup, and performance work once the site is live.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-end justify-between gap-4">
+            <div>
+              <p class="text-text-subtle text-sm uppercase tracking-[0.2em] mb-2">Starting investment</p>
+              <p class="text-3xl font-semibold text-text">$2,500+</p>
+            </div>
+            <a href="/pricing" class="text-sm font-medium text-accent-primary transition-colors hover:text-accent-orange">
+              See pricing preview
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </Container>
-
-  <!-- Scroll indicator -->
-  <div class="hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 opacity-0">
-    <div class="flex flex-col items-center gap-2 text-text-subtle">
-      <span class="text-xs uppercase tracking-widest">Scroll</span>
-      <div class="w-6 h-10 border border-white/20 rounded-full flex justify-center pt-2">
-        <div class="w-1 h-2 bg-accent-primary rounded-full animate-bounce"></div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <style>
@@ -120,7 +149,6 @@ import GradientText from '@/components/ui/GradientText.astro';
     50% { transform: translateX(50%); }
   }
 
-  /* Prevent FOUC - hide until JS runs */
   .hero-word,
   .hero-word-gradient {
     will-change: transform, opacity;
@@ -131,65 +159,58 @@ import GradientText from '@/components/ui/GradientText.astro';
   import gsap from 'gsap';
 
   function initHeroAnimation() {
-    // Check for reduced motion preference
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
-      // Just show everything immediately
-      gsap.set('.hero-orb, .hero-lines, .hero-tagline, .hero-word, .hero-word-gradient, .hero-subhead, .hero-cta, .hero-trust, .hero-scroll', {
+      gsap.set('.hero-orb, .hero-lines, .hero-tagline, .hero-word, .hero-word-gradient, .hero-subhead, .hero-cta, .hero-trust, .hero-panel', {
         opacity: 1,
         y: 0,
       });
       return;
     }
 
-    // Create the timeline
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    // Background orbs fade in and float
     tl.to('.hero-orb', {
       opacity: 1,
       duration: 1.5,
       stagger: 0.2,
     })
-    .to('.hero-orb-1', {
-      y: -30,
-      x: 20,
-      duration: 6,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-    }, '<')
-    .to('.hero-orb-2', {
-      y: 20,
-      x: -30,
-      duration: 8,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-    }, '<')
-    .to('.hero-orb-3', {
-      scale: 1.1,
-      duration: 5,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-    }, '<');
+      .to('.hero-orb-1', {
+        y: -30,
+        x: 20,
+        duration: 6,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      }, '<')
+      .to('.hero-orb-2', {
+        y: 20,
+        x: -30,
+        duration: 8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      }, '<')
+      .to('.hero-orb-3', {
+        scale: 1.1,
+        duration: 5,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      }, '<');
 
-    // Lines fade in
     tl.to('.hero-lines', {
       opacity: 1,
       duration: 1,
     }, 0.3);
 
-    // Tagline
     tl.to('.hero-tagline', {
       opacity: 1,
       y: 0,
       duration: 0.8,
     }, 0.4);
 
-    // Words stagger in
     tl.to('.hero-word', {
       opacity: 1,
       y: 0,
@@ -197,40 +218,35 @@ import GradientText from '@/components/ui/GradientText.astro';
       stagger: 0.1,
     }, 0.6);
 
-    // Gradient text (slightly delayed)
     tl.to('.hero-word-gradient', {
       opacity: 1,
       y: 0,
       duration: 1,
     }, 1.0);
 
-    // Subheadline
     tl.to('.hero-subhead', {
       opacity: 1,
       y: 0,
       duration: 0.8,
     }, 1.2);
 
-    // CTA buttons with slight bounce
     tl.to('.hero-cta', {
       opacity: 1,
       y: 0,
       duration: 0.8,
     }, 1.4);
 
-    // Trust indicators
     tl.to('.hero-trust', {
       opacity: 1,
       duration: 0.8,
     }, 1.6);
 
-    // Scroll indicator
-    tl.to('.hero-scroll', {
+    tl.to('.hero-panel', {
       opacity: 1,
+      y: 0,
       duration: 0.8,
-    }, 1.8);
+    }, 1.5);
 
-    // Button hover effects
     const primaryBtn = document.querySelector('.hero-btn-primary');
     const secondaryBtn = document.querySelector('.hero-btn-secondary');
 
@@ -269,7 +285,6 @@ import GradientText from '@/components/ui/GradientText.astro';
     }
   }
 
-  // Run on page load
   document.addEventListener('DOMContentLoaded', initHeroAnimation);
   document.addEventListener('astro:page-load', initHeroAnimation);
 </script>

@@ -1,0 +1,26 @@
+{
+  "slug": "grindbeast-equipment",
+  "name": "GrindBeast Equipment",
+  "client": "GrindBeast Equipment",
+  "description": "An industrial equipment storefront built to present heavy-duty floor machines and accessories with clearer specifications, structured catalog browsing, and direct purchase flow.",
+  "shortDescription": "Industrial equipment storefront with spec-driven product browsing",
+  "url": "https://grindbeastequipment.com",
+  "image": {
+    "src": "/assets/images/projects/grindbeast-equipment.svg",
+    "alt": "GrindBeast Equipment storefront mockup"
+  },
+  "thumbnail": "/assets/images/projects/grindbeast-equipment.svg",
+  "tags": ["E-commerce", "B2B", "Catalog UX"],
+  "category": "ecommerce",
+  "featured": true,
+  "order": 5,
+  "deliverables": [
+    "Industrial e-commerce storefront design",
+    "Specification-led product detail layouts",
+    "Catalog and collection architecture",
+    "Direct checkout flow setup",
+    "Mobile-responsive storefront patterns",
+    "Search-friendly product content structure"
+  ],
+  "results": "Built a commerce experience that supports spec-driven buying with clearer product detail, category structure, and purchase paths."
+}

@@ -7,20 +7,19 @@ import ProcessSection from '@/sections/ProcessSection.astro';
 import PricingSection from '@/sections/PricingSection.astro';
 import TestimonialsSection from '@/sections/TestimonialsSection.astro';
 import CTABannerSection from '@/sections/CTABannerSection.astro';
-import { siteConfig } from '@/data/site-config';
-import { generateLocalBusinessSchema } from '@/utils/seo';
+import { professionalServiceNode } from '@/utils/seo';
 
 const pageTitle = 'Web Design & Development for Small Businesses in Georgia';
-const pageDescription = siteConfig.description;
+const pageDescription = 'AVID TECH USA designs and builds fast, premium websites for Georgia small businesses that need more leads, stronger credibility, and a site that is easy to manage.';
 
-// Add LocalBusiness schema for homepage
-const localBusinessSchema = generateLocalBusinessSchema();
+// ProfessionalService/LocalBusiness node — the homepage anchors the canonical business identity
+const schemaNodes = [professionalServiceNode()];
 ---
 
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  schema={localBusinessSchema}
+  schema={schemaNodes}
 >
   <HeroSection />
   <WhatWeDoSection />

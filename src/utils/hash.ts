@@ -8,10 +8,12 @@
  * Returns a positive integer hash for the given string
  */
 export function hashString(str: string): number {
-  let hash = 5381;
-  for (let i = 0; i < str.length; i++) {
-    hash = ((hash << 5) + hash) ^ str.charCodeAt(i);
+  let hash = 0;
+
+  for (const character of str) {
+    hash = (hash * 31 + character.charCodeAt(0)) % Number.MAX_SAFE_INTEGER;
   }
+
   return Math.abs(hash);
 }
 
@@ -28,8 +30,18 @@ export function createLocationHash(citySlug: string, serviceSlug: string): numbe
  * The selection is deterministic - same hash always selects same item
  */
 export function selectByHash<T>(items: T[], hash: number): T {
+  if (items.length === 0) {
+    throw new Error('selectByHash requires at least one item');
+  }
+
   const index = hash % items.length;
-  return items[index];
+  const selectedItem = items[index];
+
+  if (selectedItem === undefined) {
+    throw new Error('selectByHash computed an invalid index');
+  }
+
+  return selectedItem;
 }
 
 /**
@@ -37,6 +49,10 @@ export function selectByHash<T>(items: T[], hash: number): T {
  * Uses the hash as a seed to deterministically select N items
  */
 export function selectMultipleByHash<T>(items: T[], hash: number, count: number): T[] {
+  if (count <= 0 || items.length === 0) {
+    return [];
+  }
+
   if (count >= items.length) {
     return [...items];
   }
@@ -47,11 +63,13 @@ export function selectMultipleByHash<T>(items: T[], hash: number, count: number)
 
   while (selected.length < count) {
     const index = currentHash % items.length;
-    if (!usedIndices.has(index)) {
+    const selectedItem = items[index];
+
+    if (!usedIndices.has(index) && selectedItem !== undefined) {
       usedIndices.add(index);
-      selected.push(items[index]);
+      selected.push(selectedItem);
     }
-    // Generate next hash by combining with index
+
     currentHash = hashString(`${currentHash}-${index}`);
   }
 
@@ -66,9 +84,16 @@ export function shuffleByHash<T>(items: T[], hash: number): T[] {
   const result = [...items];
   let currentHash = hash;
 
-  for (let i = result.length - 1; i > 0; i--) {
+  for (let i = result.length - 1; i > 0; i -= 1) {
     const j = currentHash % (i + 1);
-    [result[i], result[j]] = [result[j], result[i]];
+    const currentItem = result[i];
+    const targetItem = result[j];
+
+    if (currentItem !== undefined && targetItem !== undefined) {
+      result[i] = targetItem;
+      result[j] = currentItem;
+    }
+
     currentHash = hashString(`${currentHash}-${i}`);
   }
 

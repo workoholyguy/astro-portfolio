@@ -1,14 +1,45 @@
 ---
+/**
+ * Emits the linked JSON-LD @graph for a page in a single <script> tag.
+ *
+ * Pass either a single graph object ({ "@context": ..., "@graph": [...] })
+ * or an array of bare schema nodes (which will be wrapped in a graph).
+ * For backward compatibility, "complete" objects with their own "@context"
+ * are also accepted: the @context is stripped and the rest is merged.
+ */
+type SchemaInput =
+  | Record<string, unknown>
+  | Record<string, unknown>[];
+
 interface Props {
-  schema: Record<string, unknown> | Record<string, unknown>[];
+  schema: SchemaInput;
 }
 
 const { schema } = Astro.props;
 
-// Ensure schema is always an array for consistent handling
-const schemas = Array.isArray(schema) ? schema : [schema];
+function asNode(s: Record<string, unknown>): Record<string, unknown> {
+  if (!s) return {};
+  // Strip the legacy @context wrapper so the page emits a single shared @context
+  const { ['@context']: _ctx, ...rest } = s;
+  return rest;
+}
+
+let graph: Record<string, unknown>;
+
+if (Array.isArray(schema)) {
+  graph = {
+    '@context': 'https://schema.org',
+    '@graph': schema.map(asNode),
+  };
+} else if (schema && Array.isArray((schema as any)['@graph'])) {
+  // Already a graph - make sure @context is present
+  graph = { '@context': 'https://schema.org', ...schema };
+} else {
+  graph = {
+    '@context': 'https://schema.org',
+    '@graph': [asNode(schema as Record<string, unknown>)],
+  };
+}
 ---
 
-{schemas.map((s) => (
-  <script type="application/ld+json" set:html={JSON.stringify(s)} />
-))}
+<script type="application/ld+json" set:html={JSON.stringify(graph)} is:inline />

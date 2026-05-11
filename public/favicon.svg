@@ -1,0 +1,24 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="badge-bg" x1="10" y1="8" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12141B" />
+      <stop offset="1" stop-color="#06070A" />
+    </linearGradient>
+    <linearGradient id="orbit-stroke" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCD34D" />
+      <stop offset="0.55" stop-color="#F59E0B" />
+      <stop offset="1" stop-color="#F97316" />
+    </linearGradient>
+    <filter id="glow" x="0" y="0" width="64" height="64" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#badge-bg)" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="17.5" stroke="#FCD34D" stroke-opacity="0.14" />
+  <ellipse cx="32" cy="32" rx="16" ry="6.5" transform="rotate(24 32 32)" stroke="url(#orbit-stroke)" stroke-width="3.5" stroke-linecap="round" />
+  <ellipse cx="32" cy="32" rx="16" ry="6.5" transform="rotate(-24 32 32)" stroke="url(#orbit-stroke)" stroke-width="3.5" stroke-linecap="round" />
+  <ellipse cx="32" cy="32" rx="6.5" ry="16" stroke="url(#orbit-stroke)" stroke-width="3.5" stroke-linecap="round" />
+  <circle cx="32" cy="32" r="8" fill="#0B0D12" />
+  <path d="M27 28L36.5 32L27 36" stroke="url(#orbit-stroke)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="32" cy="32" r="15" fill="#F59E0B" opacity="0.08" filter="url(#glow)" />
+</svg>

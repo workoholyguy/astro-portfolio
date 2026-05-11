@@ -1,72 +1,72 @@
 {
   "slug": "website-redesign",
   "name": "Website Redesign",
-  "shortDescription": "Transform your outdated website into a modern, high-converting machine.",
-  "heroDescription": "Is your current website not performing? We'll redesign it with modern aesthetics, improved user experience, and conversion-focused elements that actually get results.",
+  "shortDescription": "Rebuild an outdated site into a faster, clearer, more conversion-focused version of your business.",
+  "heroDescription": "If your current website feels dated, slow, or hard to trust, we can rebuild it around better structure, sharper messaging, and a cleaner path to contact, booking, or quote requests.",
   "icon": "refresh-cw",
   "deliverables": [
     {
-      "title": "Modern Visual Design",
-      "description": "Fresh, contemporary look that builds trust and credibility"
+      "title": "Website Audit",
+      "description": "A review of what is hurting trust, usability, speed, or lead flow on the current site"
     },
     {
-      "title": "Improved User Experience",
-      "description": "Intuitive navigation and clear calls-to-action"
+      "title": "Updated Sitemap & Content Plan",
+      "description": "A cleaner structure for the pages and messages your customers actually need"
     },
     {
-      "title": "Performance Optimization",
-      "description": "Faster load times and better Core Web Vitals scores"
+      "title": "Modern Visual Redesign",
+      "description": "A more polished presentation that fits your current brand and offer"
     },
     {
-      "title": "Mobile Optimization",
-      "description": "Perfect display on phones, tablets, and desktops"
+      "title": "Mobile & Speed Improvements",
+      "description": "Better responsiveness and performance where the old site was slowing people down"
     },
     {
-      "title": "Content Migration",
-      "description": "Seamless transfer of your existing content"
+      "title": "Content & Form Migration",
+      "description": "Transfer of the pages, forms, and essential assets worth keeping"
     },
     {
-      "title": "SEO Preservation",
-      "description": "Maintain your search rankings during the transition"
+      "title": "Launch & SEO Safeguards",
+      "description": "Redirect and indexing checks so the transition is as clean as possible"
     }
   ],
   "whoItsFor": [
-    "Businesses with websites over 3 years old",
-    "Companies not getting leads from their current website",
-    "Brands that have evolved beyond their current web presence",
-    "Businesses with slow, outdated, or hard-to-update sites"
+    "Businesses embarrassed to send prospects to their current website",
+    "Companies whose brand has outgrown an old design or DIY build",
+    "Sites that are not generating enough calls, bookings, or quote requests",
+    "Owners dealing with slow, cluttered, or hard-to-update pages"
   ],
   "process": [
     {
       "step": 1,
       "title": "Audit",
-      "description": "We analyze your current site's strengths and weaknesses"
+      "description": "We identify what should be kept, cut, improved, or rewritten"
     },
     {
       "step": 2,
       "title": "Strategy",
-      "description": "We plan improvements based on your goals"
+      "description": "We plan the new structure, messaging, and conversion path"
     },
     {
       "step": 3,
       "title": "Redesign",
-      "description": "We create and refine the new design"
+      "description": "We rebuild the look and user flow around clarity and trust"
     },
     {
       "step": 4,
-      "title": "Migration",
-      "description": "We carefully transition to the new site"
+      "title": "Relaunch",
+      "description": "We migrate, test, and relaunch with post-launch review"
     }
   ],
   "pricingRange": {
     "from": 3000,
-    "to": 12000,
+    "to": 8000,
     "unit": "project"
   },
   "relatedServices": ["website-design", "speed-technical-seo", "local-seo"],
   "seo": {
-    "title": "Website Redesign Services",
-    "description": "Transform your outdated website into a modern, conversion-focused site. Professional redesign services for small businesses."
+    "title": "Website Redesign | AVID TECH USA",
+    "description": "Website redesign services for Georgia small businesses that need a faster, cleaner, more conversion-focused online presence."
   },
   "order": 2
 }

@@ -8,22 +8,41 @@ import Button from '../../../components/ui/Button.astro';
 import RevealOnScroll from '../../../components/motion/RevealOnScroll.astro';
 import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
 import { getMetroCities, getOtherCities, sortByPopulation } from '../../../utils/locations';
+import { professionalServiceNode, itemListNode, breadcrumbNode } from '../../../utils/seo';
 
 const metroCities = sortByPopulation(getMetroCities());
 const otherCities = sortByPopulation(getOtherCities());
 
 const seo = {
   title: 'Web Design & Development Services in Georgia | All Cities',
-  description: 'Professional web design and development services for businesses across Georgia. Find local web services in Atlanta, Savannah, Augusta, Macon, and more.',
+  description:
+    'Professional web design and development services for businesses across Georgia. Explore Georgia service areas for Atlanta, Savannah, Augusta, Macon, and more.',
 };
 
 const breadcrumbs = [
   { label: 'Locations', href: '/locations' },
   { label: 'Georgia', href: '/locations/georgia' },
 ];
+
+const allGeorgiaCities = [...metroCities, ...otherCities];
+const schemaNodes = [
+  professionalServiceNode(),
+  itemListNode({
+    name: 'Georgia service areas',
+    items: allGeorgiaCities.map((c: { name: string; slug: string }) => ({
+      name: `${c.name}, GA`,
+      url: `/locations/georgia/${c.slug}/`,
+    })),
+  }),
+  breadcrumbNode([
+    { name: 'Home', url: '/' },
+    { name: 'Locations', url: '/locations/' },
+    { name: 'Georgia', url: '/locations/georgia/' },
+  ]),
+];
 ---
 
-<BaseLayout title={seo.title} description={seo.description}>
+<BaseLayout title={seo.title} description={seo.description} schema={schemaNodes}>
   <Section class="pt-32 pb-8">
     <Container>
       <Breadcrumbs items={breadcrumbs} />
@@ -34,13 +53,49 @@ const breadcrumbs = [
             Georgia Service Areas
           </p>
           <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-            Web Services in <GradientText>Georgia</GradientText>
+            Serving Businesses Across <GradientText>Georgia</GradientText>
           </h1>
-          <p class="text-text-muted text-lg">
-            We provide professional web design, development, SEO, and digital marketing
-            services to businesses across Georgia. Select your city to learn more about
-            our local services.
+          <p class="text-text-muted text-lg mb-6">
+            We provide web design, development, SEO, and digital marketing services to
+            businesses across Georgia. Choose a city to explore the markets we serve and
+            the services available there.
           </p>
+          <p class="text-text-subtle text-sm max-w-2xl mx-auto mb-8">
+            These Georgia pages describe service areas we support remotely. They are not
+            meant to imply a staffed storefront or physical office in every city listed.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button href="/locations" variant="secondary" size="lg">
+              View All Service Areas
+            </Button>
+            <Button href="/contact" variant="primary" size="lg">
+              Start a Project
+            </Button>
+          </div>
+        </div>
+      </RevealOnScroll>
+    </Container>
+  </Section>
+
+  <Section class="pb-8">
+    <Container size="sm">
+      <RevealOnScroll>
+        <div class="flex flex-wrap justify-center gap-3 text-sm">
+          <a href="/locations" class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            All Locations
+          </a>
+          <a href="/locations/georgia" class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            Georgia Hub
+          </a>
+          <a href="/services/website-design" class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            Website Design
+          </a>
+          <a href="/services/local-seo" class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            Local SEO
+          </a>
+          <a href="/services/speed-technical-seo" class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            Speed & Technical SEO
+          </a>
         </div>
       </RevealOnScroll>
     </Container>
@@ -51,7 +106,9 @@ const breadcrumbs = [
       <RevealOnScroll>
         <div class="mb-8">
           <h2 class="text-2xl font-bold mb-2">Atlanta Metro Area</h2>
-          <p class="text-text-muted">Major cities in the greater Atlanta metropolitan region</p>
+          <p class="text-text-muted">
+            Cities and suburbs where we serve businesses in the greater Atlanta metro
+          </p>
         </div>
       </RevealOnScroll>
 
@@ -90,7 +147,7 @@ const breadcrumbs = [
       <RevealOnScroll>
         <div class="mb-8">
           <h2 class="text-2xl font-bold mb-2">Other Major Georgia Cities</h2>
-          <p class="text-text-muted">Cities across the state of Georgia</p>
+          <p class="text-text-muted">Additional Georgia cities and regional markets we support</p>
         </div>
       </RevealOnScroll>
 

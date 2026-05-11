@@ -2,7 +2,7 @@
  * Location utilities for Georgia cities
  */
 
-import georgiaCity from '../data/locations/georgia-cities.json';
+import georgiaCitiesData from '../data/locations/georgia-cities.json';
 import nearbyCitiesData from '../data/locations/nearby-cities.json';
 
 // Type definitions
@@ -16,12 +16,23 @@ export interface City {
 }
 
 const nearbyCities: Record<string, string[]> = nearbyCitiesData;
+export const LOCATION_SERVICE_SLUGS = [
+  'website-design',
+  'website-redesign',
+  'landing-pages',
+  'maintenance-care',
+  'local-seo',
+  'speed-technical-seo',
+  'shopify-customization',
+  'brand-starter-kit',
+  'analytics-tracking',
+] as const;
 
 /**
  * Get all Georgia cities
  */
 export function getAllCities(): City[] {
-  return georgiaCity as City[];
+  return georgiaCitiesData as City[];
 }
 
 /**
@@ -83,31 +94,12 @@ export function getLocationBreadcrumbs(
  * Get all city-service combinations for static path generation
  */
 export function getAllCityServicePaths() {
-  const cities = getAllCities();
-  const services = [
-    'website-design',
-    'website-redesign',
-    'landing-pages',
-    'maintenance-care',
-    'local-seo',
-    'speed-technical-seo',
-    'shopify-customization',
-    'brand-starter-kit',
-    'analytics-tracking',
-  ];
-
-  const paths: { city: string; service: string }[] = [];
-
-  for (const city of cities) {
-    for (const service of services) {
-      paths.push({
-        city: city.slug,
-        service: service,
-      });
-    }
-  }
-
-  return paths;
+  return getAllCities().flatMap(city =>
+    LOCATION_SERVICE_SLUGS.map(service => ({
+      city: city.slug,
+      service,
+    }))
+  );
 }
 
 /**

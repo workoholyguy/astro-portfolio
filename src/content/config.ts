@@ -1,8 +1,9 @@
 import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
 
-// Services Collection
+// Services Collection - JSON data files
 const servicesCollection = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '**/*.json', base: './src/content/services' }),
   schema: z.object({
     slug: z.string(),
     name: z.string(),
@@ -37,9 +38,9 @@ const servicesCollection = defineCollection({
   }),
 });
 
-// Projects Collection
+// Projects Collection - JSON data files
 const projectsCollection = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '**/*.json', base: './src/content/projects' }),
   schema: z.object({
     slug: z.string(),
     name: z.string(),
@@ -61,17 +62,17 @@ const projectsCollection = defineCollection({
   }),
 });
 
-// Blog Collection
+// Blog Collection - Markdown files
 const blogCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    pubDate: z.date(),
-    updatedDate: z.date().optional(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
-    tags: z.array(z.string()),
+    tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
 });

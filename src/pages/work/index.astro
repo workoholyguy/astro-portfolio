@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/ui/Container.astro';
 import Section from '@/components/ui/Section.astro';
@@ -9,11 +9,17 @@ import Badge from '@/components/ui/Badge.astro';
 import RevealOnScroll from '@/components/motion/RevealOnScroll.astro';
 import CTABannerSection from '@/sections/CTABannerSection.astro';
 
-const projects = await getCollection('projects');
-const sortedProjects = projects.sort((a, b) => a.data.order - b.data.order);
+const allProjects = await getCollection('projects');
+const isPublicPortfolioProject = (project: CollectionEntry<'projects'>): boolean => {
+  const client = project.data.client?.toLowerCase() ?? '';
+  const url = project.data.url?.toLowerCase() ?? '';
+  return !['personal project', 'internal project'].includes(client) && !url.includes('github.com');
+};
 
-// Get unique categories
-const categories = [...new Set(projects.map((p) => p.data.category))];
+const sortedProjects = allProjects
+  .filter(isPublicPortfolioProject)
+  .sort((a, b) => a.data.order - b.data.order);
+const hiddenProjectCount = allProjects.length - sortedProjects.length;
 
 const categoryLabels: Record<string, string> = {
   'web-app': 'Web Apps',
@@ -21,16 +27,38 @@ const categoryLabels: Record<string, string> = {
   'ecommerce': 'E-commerce',
   'landing-page': 'Landing Pages',
 };
+
+const categoryDescriptions: Record<string, string> = {
+  website: 'Lead-focused brochure and service sites built to turn local traffic into real inquiries.',
+  ecommerce: 'Campaign-driven storefronts designed for clearer merchandising and faster checkout paths.',
+  'web-app': 'Custom software experiences for operations, dashboards, and product workflows.',
+  'landing-page': 'Single-goal pages built around focused conversion intent.',
+};
+
+const categoryCounts = sortedProjects.reduce<Record<string, number>>((acc, project) => {
+  acc[project.data.category] = (acc[project.data.category] ?? 0) + 1;
+  return acc;
+}, {});
+
+const categorySummaries = Object.entries(categoryCounts)
+  .map(([slug, count]) => ({
+    slug,
+    label: categoryLabels[slug] ?? slug,
+    description: categoryDescriptions[slug] ?? 'Strategic digital experiences tailored to business goals.',
+    count,
+  }))
+  .sort((a, b) => b.count - a.count);
+
+const spotlightProjects = sortedProjects.filter((project) => project.data.featured).slice(0, 2);
 ---
 
 <BaseLayout
   title="Our Work | Portfolio & Case Studies"
-  description="Browse our portfolio of web design and development projects. See how we've helped small businesses create professional, high-performing websites."
+  description="Browse our portfolio of client-facing web design and development projects for small businesses, healthcare brands, and e-commerce stores."
 >
-  <!-- Hero -->
   <Section padding="lg" background="mesh">
     <Container size="xl">
-      <div class="max-w-3xl">
+      <div class="max-w-4xl">
         <RevealOnScroll>
           <p class="text-accent-primary text-sm font-medium tracking-wide uppercase mb-4">
             Our Work
@@ -38,40 +66,151 @@ const categoryLabels: Record<string, string> = {
         </RevealOnScroll>
         <RevealOnScroll delay={100}>
           <h1 class="text-display-xl md:text-display-2xl text-text mb-6">
-            Projects we're
-            <GradientText>proud of</GradientText>
+            Client sites and stores that feel
+            <GradientText>ready to sell</GradientText>
           </h1>
         </RevealOnScroll>
         <RevealOnScroll delay={200}>
           <p class="text-xl text-text-muted leading-relaxed">
-            From local service businesses to e-commerce stores, we've helped companies
-            across industries build websites that drive results. Take a look at some
-            of our recent work.
+            This portfolio focuses on public, client-facing launches that support the
+            premium small-business positioning of AVID TECH USA. Each project here is
+            a live website or store, not filler or classroom boilerplate.
           </p>
         </RevealOnScroll>
+
+        <div class="grid gap-4 sm:grid-cols-3 mt-10">
+          <RevealOnScroll delay={260}>
+            <GlassCard hover={false} class="h-full">
+              <p class="text-3xl font-semibold text-text mb-2">{sortedProjects.length}</p>
+              <p class="text-sm uppercase tracking-[0.2em] text-accent-primary mb-3">Live Case Studies</p>
+              <p class="text-sm text-text-muted">Only public-facing portfolio pieces with real business positioning.</p>
+            </GlassCard>
+          </RevealOnScroll>
+          <RevealOnScroll delay={320}>
+            <GlassCard hover={false} class="h-full">
+              <p class="text-3xl font-semibold text-text mb-2">{categorySummaries.length}</p>
+              <p class="text-sm uppercase tracking-[0.2em] text-accent-primary mb-3">Service Types</p>
+              <p class="text-sm text-text-muted">Healthcare, service-business, retail, and e-commerce work presented in one system.</p>
+            </GlassCard>
+          </RevealOnScroll>
+          <RevealOnScroll delay={380}>
+            <GlassCard hover={false} class="h-full">
+              <p class="text-3xl font-semibold text-text mb-2">Curated</p>
+              <p class="text-sm uppercase tracking-[0.2em] text-accent-primary mb-3">Public Portfolio</p>
+              <p class="text-sm text-text-muted">Internal experiments and GitHub-only demos are intentionally left off this page.</p>
+            </GlassCard>
+          </RevealOnScroll>
+        </div>
       </div>
     </Container>
   </Section>
 
-  <!-- Projects Grid -->
+  {spotlightProjects.length > 0 && (
+    <Section padding="md" background="elevated">
+      <Container size="xl">
+        <div class="max-w-3xl mb-8">
+          <RevealOnScroll>
+            <p class="text-accent-primary text-sm font-medium tracking-wide uppercase mb-3">
+              Featured Case Studies
+            </p>
+          </RevealOnScroll>
+          <RevealOnScroll delay={80}>
+            <h2 class="text-display-md text-text">
+              A sharper look at the type of work this agency should be known for.
+            </h2>
+          </RevealOnScroll>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-2">
+          {spotlightProjects.map((project, index) => (
+            <RevealOnScroll delay={index * 100}>
+              <a href={`/work/${project.data.slug}/`} class="block group h-full">
+                <GlassCard hover={true} padding="none" class="h-full overflow-hidden">
+                  <div class="aspect-[16/10] relative overflow-hidden bg-surface-200">
+                    <img
+                      src={project.data.image.src}
+                      alt={project.data.image.alt}
+                      width="800"
+                      height="500"
+                      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent"></div>
+                  </div>
+                  <div class="p-6">
+                    <div class="flex flex-wrap gap-2 mb-4">
+                      <Badge variant="gradient" size="sm">
+                        {categoryLabels[project.data.category] || project.data.category}
+                      </Badge>
+                      {project.data.tags.map((tag) => (
+                        <Badge variant="outline" size="sm">{tag}</Badge>
+                      ))}
+                    </div>
+                    <h3 class="text-2xl font-semibold text-text mb-3 group-hover:text-accent-primary transition-colors">
+                      {project.data.name}
+                    </h3>
+                    <p class="text-text-muted leading-relaxed mb-5">
+                      {project.data.description}
+                    </p>
+                    {project.data.results && (
+                      <p class="text-sm text-text-muted border-t border-white/10 pt-4">
+                        {project.data.results}
+                      </p>
+                    )}
+                  </div>
+                </GlassCard>
+              </a>
+            </RevealOnScroll>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  )}
+
   <Section padding="lg" background="default">
     <Container size="xl">
+      <div class="grid gap-4 md:grid-cols-3 mb-10">
+        {categorySummaries.map((category, index) => (
+          <RevealOnScroll delay={index * 80}>
+            <GlassCard hover={false} class="h-full">
+              <div class="flex items-center justify-between gap-4 mb-4">
+                <div>
+                  <p class="text-sm uppercase tracking-[0.2em] text-accent-primary mb-2">
+                    {category.label}
+                  </p>
+                  <p class="text-text text-lg font-semibold">
+                    {category.count} project{category.count === 1 ? '' : 's'}
+                  </p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-text font-semibold">
+                  {String(category.count).padStart(2, '0')}
+                </div>
+              </div>
+              <p class="text-sm text-text-muted">
+                {category.description}
+              </p>
+            </GlassCard>
+          </RevealOnScroll>
+        ))}
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {sortedProjects.map((project, index) => (
           <RevealOnScroll delay={index * 80}>
             <a href={`/work/${project.data.slug}/`} class="block group h-full">
               <GlassCard hover={true} padding="none" class="h-full overflow-hidden">
-                {/* Project Image */}
                 <div class="aspect-video relative overflow-hidden bg-surface-200">
                   <img
                     src={project.data.thumbnail || project.data.image.src}
                     alt={project.data.image.alt}
+                    width="640"
+                    height="360"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-60"></div>
-
-                  {/* Category badge */}
                   <div class="absolute top-4 left-4">
                     <Badge variant="default" size="sm">
                       {categoryLabels[project.data.category] || project.data.category}
@@ -79,7 +218,6 @@ const categoryLabels: Record<string, string> = {
                   </div>
                 </div>
 
-                {/* Project Info */}
                 <div class="p-6">
                   <div class="flex flex-wrap gap-2 mb-3">
                     {project.data.tags.slice(0, 3).map((tag) => (
@@ -95,6 +233,12 @@ const categoryLabels: Record<string, string> = {
                     {project.data.shortDescription}
                   </p>
 
+                  {project.data.results && (
+                    <p class="text-text-muted text-sm line-clamp-3 border-t border-white/10 pt-4 mb-4">
+                      {project.data.results}
+                    </p>
+                  )}
+
                   <div class="flex items-center text-accent-primary text-sm font-medium">
                     View Project
                     <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -107,6 +251,18 @@ const categoryLabels: Record<string, string> = {
           </RevealOnScroll>
         ))}
       </div>
+
+      {hiddenProjectCount > 0 && (
+        <div class="mt-10">
+          <RevealOnScroll delay={120}>
+            <GlassCard hover={false}>
+              <p class="text-sm text-text-muted">
+                {hiddenProjectCount} internal or GitHub-only project{hiddenProjectCount === 1 ? ' is' : 's are'} intentionally excluded from this public-facing portfolio so the work page stays aligned with current agency positioning.
+              </p>
+            </GlassCard>
+          </RevealOnScroll>
+        </div>
+      )}
     </Container>
   </Section>
 

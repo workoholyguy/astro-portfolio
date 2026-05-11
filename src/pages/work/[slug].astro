@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/ui/Container.astro';
 import Section from '@/components/ui/Section.astro';
@@ -10,10 +10,21 @@ import Badge from '@/components/ui/Badge.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import RevealOnScroll from '@/components/motion/RevealOnScroll.astro';
 import CTABannerSection from '@/sections/CTABannerSection.astro';
+import { creativeWorkNode, breadcrumbNode } from '@/utils/seo';
+
+function isPublicPortfolioProject(project: CollectionEntry<'projects'>): boolean {
+  const client = project.data.client?.toLowerCase() ?? '';
+  const url = project.data.url?.toLowerCase() ?? '';
+  return !['personal project', 'internal project'].includes(client) && !url.includes('github.com');
+}
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
-  return projects.map((project) => ({
+  return projects.filter((project) => {
+    const client = project.data.client?.toLowerCase() ?? '';
+    const url = project.data.url?.toLowerCase() ?? '';
+    return !['personal project', 'internal project'].includes(client) && !url.includes('github.com');
+  }).map((project) => ({
     params: { slug: project.data.slug },
     props: { project },
   }));
@@ -22,9 +33,9 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { data } = project;
 
-// Get other projects for "More Work" section
 const allProjects = await getCollection('projects');
 const otherProjects = allProjects
+  .filter(isPublicPortfolioProject)
   .filter((p) => p.data.slug !== data.slug)
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
@@ -40,13 +51,38 @@ const categoryLabels: Record<string, string> = {
   'ecommerce': 'E-commerce Store',
   'landing-page': 'Landing Page',
 };
+
+const hostname = data.url ? new URL(data.url).hostname.replace(/^www\./, '') : null;
+
+const schemaNodes = [
+  creativeWorkNode({
+    name: data.name,
+    description: data.description,
+    url: `/work/${data.slug}/`,
+    image: data.image.src,
+    category: data.category,
+  }),
+  breadcrumbNode([
+    { name: 'Home', url: '/' },
+    { name: 'Work', url: '/work/' },
+    { name: data.name, url: `/work/${data.slug}/` },
+  ]),
+];
+
+const projectSnapshot = [
+  { label: 'Category', value: categoryLabels[data.category] || data.category },
+  { label: 'Client', value: data.client || 'Confidential client' },
+  { label: 'Focus', value: data.tags.join(' • ') },
+  { label: 'Deliverables', value: `${data.deliverables?.length ?? 0} scoped items` },
+];
 ---
 
 <BaseLayout
   title={`${data.name} | Case Study`}
   description={data.shortDescription}
+  ogImage={data.image.src}
+  schema={schemaNodes}
 >
-  <!-- Hero -->
   <Section padding="lg" background="mesh">
     <Container size="xl">
       <Breadcrumbs items={breadcrumbItems} class="mb-8" />
@@ -78,6 +114,14 @@ const categoryLabels: Record<string, string> = {
             </RevealOnScroll>
           )}
 
+          {hostname && (
+            <RevealOnScroll delay={180}>
+              <p class="text-text-subtle mb-6 text-sm uppercase tracking-[0.2em]">
+                Live site: {hostname}
+              </p>
+            </RevealOnScroll>
+          )}
+
           <RevealOnScroll delay={200}>
             <p class="text-lg text-text-muted leading-relaxed mb-8">
               {data.description}
@@ -88,7 +132,7 @@ const categoryLabels: Record<string, string> = {
             <div class="flex flex-wrap gap-4">
               {data.url && (
                 <Button href={data.url} variant="primary" external>
-                  Visit Website
+                  Visit Live Site
                   <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                   </svg>
@@ -103,14 +147,19 @@ const categoryLabels: Record<string, string> = {
 
         <RevealOnScroll delay={200}>
           <div class="relative">
-            <div class="aspect-video rounded-2xl overflow-hidden glass">
+            <div class="aspect-video rounded-2xl overflow-hidden glass border border-white/10 shadow-2xl">
               <img
                 src={data.image.src}
                 alt={data.image.alt}
+                width="1200"
+                height="675"
                 class="w-full h-full object-cover"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
               />
             </div>
-            {/* Decorative glow */}
+            <div class="absolute inset-x-8 -bottom-6 h-20 bg-gradient-primary opacity-20 blur-3xl -z-10 rounded-full"></div>
             <div class="absolute -inset-4 bg-gradient-primary opacity-10 blur-3xl -z-10 rounded-3xl"></div>
           </div>
         </RevealOnScroll>
@@ -118,7 +167,45 @@ const categoryLabels: Record<string, string> = {
     </Container>
   </Section>
 
-  <!-- Deliverables -->
+  <Section padding="md" background="elevated">
+    <Container size="xl">
+      <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+        <RevealOnScroll>
+          <GlassCard padding="lg" hover={false} glow="cyan">
+            <p class="text-accent-primary text-sm font-medium tracking-wide uppercase mb-4">
+              Project Snapshot
+            </p>
+            <div class="grid gap-4 sm:grid-cols-2">
+              {projectSnapshot.map((item) => (
+                <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                  <p class="text-text-subtle text-xs uppercase tracking-[0.2em] mb-3">
+                    {item.label}
+                  </p>
+                  <p class="text-text leading-relaxed">
+                    {item.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </GlassCard>
+        </RevealOnScroll>
+
+        {data.results && (
+          <RevealOnScroll delay={100}>
+            <GlassCard padding="lg" hover={false}>
+              <p class="text-accent-primary text-sm font-medium tracking-wide uppercase mb-4">
+                Outcome
+              </p>
+              <p class="text-text text-xl leading-relaxed">
+                {data.results}
+              </p>
+            </GlassCard>
+          </RevealOnScroll>
+        )}
+      </div>
+    </Container>
+  </Section>
+
   {data.deliverables && data.deliverables.length > 0 && (
     <Section padding="lg" background="elevated">
       <Container size="xl">
@@ -127,6 +214,10 @@ const categoryLabels: Record<string, string> = {
             <h2 class="text-display-md text-text mb-8 text-center">
               What we <GradientText>delivered</GradientText>
             </h2>
+            <p class="text-text-muted text-center text-lg max-w-2xl mx-auto mb-10">
+              The scope below reflects concrete portfolio work, not filler bullets added
+              to make the case study feel longer than it really is.
+            </p>
           </RevealOnScroll>
 
           <div class="grid sm:grid-cols-2 gap-4">
@@ -148,7 +239,6 @@ const categoryLabels: Record<string, string> = {
     </Section>
   )}
 
-  <!-- Results -->
   {data.results && (
     <Section padding="lg" background="default">
       <Container size="lg">
@@ -166,7 +256,6 @@ const categoryLabels: Record<string, string> = {
     </Section>
   )}
 
-  <!-- More Work -->
   {otherProjects.length > 0 && (
     <Section padding="lg" background="elevated">
       <Container size="xl">
@@ -192,15 +281,18 @@ const categoryLabels: Record<string, string> = {
                     <img
                       src={proj.data.thumbnail || proj.data.image.src}
                       alt={proj.data.image.alt}
+                      width="640"
+                      height="360"
                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <div class="p-4">
                     <h3 class="text-text font-semibold group-hover:text-accent-primary transition-colors">
                       {proj.data.name}
                     </h3>
-                    <p class="text-text-muted text-sm mt-1 line-clamp-1">
+                    <p class="text-text-muted text-sm mt-1 line-clamp-2">
                       {proj.data.shortDescription}
                     </p>
                   </div>

@@ -6,10 +6,11 @@ import Section from '@/components/ui/Section.astro';
 import GlassCard from '@/components/ui/GlassCard.astro';
 import GradientText from '@/components/ui/GradientText.astro';
 import Button from '@/components/ui/Button.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import RevealOnScroll from '@/components/motion/RevealOnScroll.astro';
 import CTABannerSection from '@/sections/CTABannerSection.astro';
-import { generateServiceSchema } from '@/utils/seo';
+import { serviceNode, professionalServiceNode, breadcrumbNode } from '@/utils/seo';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -22,81 +23,134 @@ export async function getStaticPaths() {
 const { service } = Astro.props;
 const { data } = service;
 
-// Get related services
 const allServices = await getCollection('services');
 const relatedServices = allServices.filter((s) =>
   data.relatedServices.includes(s.data.slug)
 );
 
-// Generate schema
-const serviceSchema = generateServiceSchema({
-  name: data.name,
-  description: data.heroDescription,
-  url: `/services/${data.slug}/`,
-  priceRange: `From $${data.pricingRange.from}`,
-});
-
 const breadcrumbItems = [
   { label: 'Services', href: '/services/' },
   { label: data.name, href: `/services/${data.slug}/` },
 ];
+
+const schemaNodes = [
+  serviceNode({
+    name: data.name,
+    description: data.heroDescription,
+    url: `/services/${data.slug}/`,
+    priceRange: `From $${data.pricingRange.from}`,
+  }),
+  professionalServiceNode(),
+  breadcrumbNode([
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: data.name, url: `/services/${data.slug}/` },
+  ]),
+];
+
+const formatPriceRange = ({
+  from,
+  to,
+  unit,
+}: {
+  from: number;
+  to?: number;
+  unit: 'project' | 'month' | 'page';
+}) => {
+  const base = `$${from.toLocaleString()}`;
+  const range = to ? `${base} - $${to.toLocaleString()}` : `${base}+`;
+
+  if (unit === 'month') {
+    return `${range} / month`;
+  }
+
+  if (unit === 'page') {
+    return `${range} / page`;
+  }
+
+  return range;
+};
 ---
 
 <BaseLayout
   title={data.seo.title}
   description={data.seo.description}
-  schema={serviceSchema}
+  schema={schemaNodes}
 >
-  <!-- Hero -->
   <Section padding="lg" background="mesh">
     <Container size="xl">
       <Breadcrumbs items={breadcrumbItems} class="mb-8" />
 
-      <div class="max-w-3xl">
-        <RevealOnScroll>
-          <p class="text-accent-primary text-sm font-medium tracking-wide uppercase mb-4">
-            Service
-          </p>
-        </RevealOnScroll>
-        <RevealOnScroll delay={100}>
-          <h1 class="text-display-lg md:text-display-xl text-text mb-6">
-            {data.name}
-          </h1>
-        </RevealOnScroll>
-        <RevealOnScroll delay={200}>
-          <p class="text-xl text-text-muted leading-relaxed mb-8">
-            {data.heroDescription}
-          </p>
-        </RevealOnScroll>
-        <RevealOnScroll delay={300}>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <Button href="/contact" variant="primary" size="lg">
-              Get a Quote
-              <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </Button>
-            <div class="flex items-center text-text-muted">
-              <span class="text-2xl font-bold text-text mr-2">
-                ${data.pricingRange.from.toLocaleString()}
-              </span>
-              <span>
-                {data.pricingRange.to
-                  ? `- $${data.pricingRange.to.toLocaleString()}`
-                  : '+'}
-                {data.pricingRange.unit === 'month' ? ' /month' : ''}
-              </span>
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,380px)] lg:items-start">
+        <div class="max-w-3xl">
+          <RevealOnScroll>
+            <p class="text-accent-primary text-sm font-medium tracking-wide uppercase mb-4">
+              Service
+            </p>
+          </RevealOnScroll>
+          <RevealOnScroll delay={100}>
+            <h1 class="text-display-lg md:text-display-xl text-text mb-6">
+              {data.name}
+            </h1>
+          </RevealOnScroll>
+          <RevealOnScroll delay={200}>
+            <p class="text-xl text-text-muted leading-relaxed mb-8">
+              {data.heroDescription}
+            </p>
+          </RevealOnScroll>
+          <RevealOnScroll delay={300}>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <Button href="/contact" variant="primary" size="lg">
+                Request a Quote
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Button>
+              <Button href="/services" variant="secondary" size="lg">
+                View All Services
+              </Button>
             </div>
-          </div>
+          </RevealOnScroll>
+        </div>
+
+        <RevealOnScroll delay={250}>
+          <GlassCard hover={false} padding="lg" class="rounded-3xl">
+            <div class="mb-6 flex items-center gap-4">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-primary/10">
+                <ServiceIcon icon={data.icon} class="h-7 w-7 text-accent-primary" />
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-[0.18em] text-text-subtle mb-1">
+                  Starting investment
+                </p>
+                <p class="text-2xl font-semibold text-text">
+                  {formatPriceRange(data.pricingRange)}
+                </p>
+              </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-6">
+              <p class="text-xs uppercase tracking-[0.18em] text-text-subtle mb-3">
+                Best fit
+              </p>
+              <div class="space-y-3">
+                {data.whoItsFor.slice(0, 3).map((item) => (
+                  <div class="flex items-start gap-3">
+                    <div class="mt-1 h-2.5 w-2.5 rounded-full bg-accent-primary"></div>
+                    <p class="text-sm text-text-muted">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </GlassCard>
         </RevealOnScroll>
       </div>
     </Container>
   </Section>
 
-  <!-- What's Included -->
   <Section padding="lg" background="elevated">
     <Container size="xl">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+      <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <RevealOnScroll>
             <h2 class="text-display-md text-text mb-6">
@@ -105,8 +159,8 @@ const breadcrumbItems = [
           </RevealOnScroll>
           <RevealOnScroll delay={100}>
             <p class="text-text-muted text-lg">
-              Every project includes these core deliverables, ensuring you get
-              everything you need for a successful web presence.
+              Every scope is tailored, but these are the deliverables most clients ask
+              us to handle for this service.
             </p>
           </RevealOnScroll>
         </div>
@@ -134,7 +188,6 @@ const breadcrumbItems = [
     </Container>
   </Section>
 
-  <!-- Who It's For -->
   <Section padding="lg" background="default">
     <Container size="xl">
       <div class="max-w-3xl mx-auto text-center mb-12">
@@ -145,29 +198,31 @@ const breadcrumbItems = [
         </RevealOnScroll>
         <RevealOnScroll delay={100}>
           <p class="text-text-muted text-lg">
-            This service is ideal for businesses that fit these descriptions.
+            This service is a strong fit for businesses dealing with one or more of
+            these situations.
           </p>
         </RevealOnScroll>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      <div class="grid gap-6 max-w-4xl mx-auto md:grid-cols-2">
         {data.whoItsFor.map((item, index) => (
           <RevealOnScroll delay={index * 80}>
-            <div class="flex items-start gap-4 p-4">
-              <div class="flex-shrink-0 w-8 h-8 rounded-full bg-accent-primary/10 flex items-center justify-center">
-                <svg class="w-4 h-4 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                </svg>
+            <GlassCard hover={false} padding="md" class="h-full">
+              <div class="flex items-start gap-4">
+                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-accent-primary/10 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <p class="text-text-muted">{item}</p>
               </div>
-              <p class="text-text-muted">{item}</p>
-            </div>
+            </GlassCard>
           </RevealOnScroll>
         ))}
       </div>
     </Container>
   </Section>
 
-  <!-- Process -->
   <Section padding="lg" background="elevated">
     <Container size="xl">
       <div class="text-center mb-12">
@@ -178,28 +233,27 @@ const breadcrumbItems = [
         </RevealOnScroll>
         <RevealOnScroll delay={100}>
           <p class="text-text-muted text-lg max-w-2xl mx-auto">
-            Our streamlined process keeps you informed every step of the way.
+            A straightforward process that keeps the scope moving without burying you in jargon.
           </p>
         </RevealOnScroll>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
         {data.process.map((step, index) => (
           <RevealOnScroll delay={index * 100}>
-            <div class="text-center">
+            <GlassCard hover={false} padding="md" class="h-full text-center">
               <div class="text-5xl font-bold text-gradient mb-4">
                 {String(step.step).padStart(2, '0')}
               </div>
               <h3 class="text-xl font-semibold text-text mb-2">{step.title}</h3>
               <p class="text-text-muted text-sm">{step.description}</p>
-            </div>
+            </GlassCard>
           </RevealOnScroll>
         ))}
       </div>
     </Container>
   </Section>
 
-  <!-- Related Services -->
   {relatedServices.length > 0 && (
     <Section padding="lg" background="default">
       <Container size="xl">
@@ -211,11 +265,19 @@ const breadcrumbItems = [
           </RevealOnScroll>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <div class="grid gap-6 max-w-4xl mx-auto md:grid-cols-3">
           {relatedServices.map((related, index) => (
             <RevealOnScroll delay={index * 80}>
               <a href={`/services/${related.data.slug}/`} class="block group">
                 <GlassCard hover={true} padding="md">
+                  <div class="mb-4 flex items-center justify-between gap-3">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-primary/10">
+                      <ServiceIcon icon={related.data.icon} class="h-5 w-5 text-accent-primary" />
+                    </div>
+                    <span class="text-xs uppercase tracking-[0.18em] text-text-subtle">
+                      From ${related.data.pricingRange.from.toLocaleString()}
+                    </span>
+                  </div>
                   <h3 class="text-text font-semibold mb-2 group-hover:text-accent-primary transition-colors">
                     {related.data.name}
                   </h3>

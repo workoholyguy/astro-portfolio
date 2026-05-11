@@ -2,24 +2,25 @@
   "slug": "black-friday-deals",
   "name": "Black Friday Deals",
   "client": "Black Friday Deals Stores",
-  "description": "A high-velocity e-commerce storefront designed for seasonal sales. Built to handle traffic spikes during Black Friday and holiday shopping periods with a focus on fast load times and conversion optimization.",
-  "shortDescription": "E-commerce storefront for seasonal sales events",
+  "description": "A multi-location retail website built around weekly pricing, store discovery, and social-first promotions. The experience helps bargain shoppers understand the bin-store model before they visit.",
+  "shortDescription": "Multi-location retail website for weekly discount-store promotions",
   "url": "https://www.blackfridaydealstores.com",
   "image": {
-    "src": "/assets/images/bfd-logo-bag-2.png",
-    "alt": "Black Friday Deals storefront"
+    "src": "/assets/images/projects/black-friday-deals.svg",
+    "alt": "Black Friday Deals retail website mockup"
   },
-  "thumbnail": "/assets/images/bfd-logo-bag-2.png",
-  "tags": ["E-commerce", "Web Design", "Performance"],
-  "category": "ecommerce",
+  "thumbnail": "/assets/images/projects/black-friday-deals.svg",
+  "tags": ["Retail", "Multi-Location", "Promotions"],
+  "category": "website",
   "featured": false,
   "order": 6,
   "deliverables": [
-    "E-commerce website design",
-    "Product catalog system",
-    "Shopping cart and checkout",
-    "Performance optimization",
-    "Mobile shopping experience",
-    "SEO optimization"
-  ]
+    "Marketing website design system",
+    "Store locations and hours architecture",
+    "Promotions and pricing content layout",
+    "Social traffic conversion paths",
+    "Mobile-first navigation",
+    "Multi-location content structure"
+  ],
+  "results": "Delivered a promotion-first retail site that makes store locations, daily pricing, and social discovery easy to scan."
 }

@@ -1,14 +1,10 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import SEOHead from '@/components/seo/SEOHead.astro';
 import Schema from '@/components/seo/Schema.astro';
 import Navbar from '@/partials/Navbar.astro';
 import Footer from '@/partials/Footer.astro';
-import { siteConfig } from '@/data/site-config';
-import {
-  generateOrganizationSchema,
-  generateWebSiteSchema,
-} from '@/utils/seo';
+import { buildGraph, organizationNode, websiteNode } from '@/utils/seo';
 
 interface Props {
   title: string;
@@ -19,7 +15,10 @@ interface Props {
   noindex?: boolean;
   publishedTime?: string;
   modifiedTime?: string;
+  /** Page-specific JSON-LD nodes (merged into a single linked @graph) */
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  prev?: string;
+  next?: string;
   hideNavbar?: boolean;
   hideFooter?: boolean;
 }
@@ -34,17 +33,27 @@ const {
   publishedTime,
   modifiedTime,
   schema,
+  prev,
+  next,
   hideNavbar = false,
   hideFooter = false,
 } = Astro.props;
 
-// Default schemas for all pages
-const defaultSchemas = [generateOrganizationSchema(), generateWebSiteSchema()];
+// Default @graph nodes that every page should expose.
+const defaultNodes = [organizationNode(), websiteNode()];
 
-// Combine default schemas with page-specific schemas
-const allSchemas = schema
-  ? [...defaultSchemas, ...(Array.isArray(schema) ? schema : [schema])]
-  : defaultSchemas;
+// Merge page-specific nodes. Strip any legacy @context from inputs so the
+// graph has a single shared @context at the wrapper level.
+const stripContext = (n: Record<string, unknown>) => {
+  if (!n) return {};
+  const { ['@context']: _, ...rest } = n;
+  return rest;
+};
+const extraNodes = schema
+  ? (Array.isArray(schema) ? schema : [schema]).map(stripContext)
+  : [];
+
+const pageGraph = buildGraph([...defaultNodes, ...extraNodes]);
 ---
 
 <!doctype html>
@@ -52,8 +61,10 @@ const allSchemas = schema
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" sizes="512x512" type="image/png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
 
     <!-- Preconnect to external resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -74,11 +85,13 @@ const allSchemas = schema
       noindex={noindex}
       publishedTime={publishedTime}
       modifiedTime={modifiedTime}
+      prev={prev}
+      next={next}
     />
 
-    <Schema schema={allSchemas} />
+    <Schema schema={pageGraph} />
 
-    <ViewTransitions />
+    <ClientRouter />
   </head>
 
   <body class="bg-surface text-text antialiased">

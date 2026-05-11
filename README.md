@@ -1,100 +1,81 @@
-<!-- Header -->
-<h1 align="center">Hi there, I'm Omar 👋</h1>
+# AVID TECH USA Astro Site
 
-<p align="center">
-  <a href="https://linkedin.com/in/omar-madjitov-6b3a33234">
-    <img src="https://img.shields.io/badge/LinkedIn-Omar%20Madjitov-blue?style=flat&logo=linkedin&logoColor=white">
-  </a>
-  <a href="mailto:omadjitov1@icloud.com">
-    <img src="https://img.shields.io/badge/Email-omadjitov1@icloud.com-red?style=flat&logo=gmail&logoColor=white">
-  </a>
-  
-</p>
+Marketing site for `avidtechusa.com`, built with Astro and Tailwind for a dark small-business agency presentation. The site currently covers services, portfolio work, Georgia location pages, blog content, contact flow, and legal pages.
 
-<!-- About Me -->
-## 👨‍💻 About Me
+## Scope
 
-- 🎓 Master's student in Computer Science at Georgia State University
-- 🌟 Passionate about turning ideas into reality through code
-- 🚀 Always exploring new technologies and frameworks
-- 🎯 Focused on Machine Learning, Web Development, and Mobile Apps
-- 🌐 Fluent in English and Uzbek
+- Agency positioning for `AVID TECH USA`, not a personal portfolio
+- Static Astro build with content/data-driven routes
+- Git-backed structure intended for CloudCannon preparation
+- Premium dark visual direction with Georgia-focused service/location SEO pages
 
-<!-- Tech Stack -->
-## 🛠 Tech Stack
+## Stack
 
-![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![Java](https://img.shields.io/badge/-Java-007396?style=flat&logo=java&logoColor=white)
-![Python](https://img.shields.io/badge/-Python-3776AB?style=flat&logo=python&logoColor=white)
-![Swift](https://img.shields.io/badge/-Swift-FA7343?style=flat&logo=swift&logoColor=white)
+- `Astro 4`
+- `Tailwind CSS`
+- `React` islands where needed
+- JSON/content collections for services and projects
+- Markdown blog content currently split between `src/pages/blog` and legacy starter files in `src/pages/posts`
 
-![React](https://img.shields.io/badge/-React-61DAFB?style=flat&logo=react&logoColor=black)
-![Next.js](https://img.shields.io/badge/-Next.js-000000?style=flat&logo=nextdotjs&logoColor=white)
-![HTML5](https://img.shields.io/badge/-HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/-CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![Node.js](https://img.shields.io/badge/-Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)
+## Project Structure
 
-![SwiftUI](https://img.shields.io/badge/-SwiftUI-FA7343?style=flat&logo=swift&logoColor=white)
-![Android](https://img.shields.io/badge/-Android-3DDC84?style=flat&logo=android&logoColor=white)
-![SQL](https://img.shields.io/badge/-SQL-4479A1?style=flat&logo=postgresql&logoColor=white)
-![Git](https://img.shields.io/badge/-Git-F05032?style=flat&logo=git&logoColor=white)
+- `src/pages` route files for marketing pages, work, locations, blog, and legal content
+- `src/content/services` service data collection
+- `src/content/projects` project/case-study data collection
+- `src/data` shared site config and content pools
+- `src/sections`, `src/layouts`, `src/partials` shared presentation building blocks
+- `public/assets` static images, icons, and future brand assets
+- `docs/agency-site-completion-cloudcannon-plan.md` active completion plan
 
-<!-- Projects Showcase -->
-## 🔥 Projects
+## Local Development
 
-### [Sequence Classification via Graph & SVM](https://github.com/workoholyguy/Sequence-Classification-Machine-Learning)
-Applied machine learning techniques to classify DNA sequences, overcoming challenges in high-dimensional data processing.
+Use `npm ci` for a clean install.
 
-**Technologies:** Python, NetworkX, Scikit-learn
+```bash
+npm ci
+npm run dev
+```
 
----
+Key commands:
 
-### [FORKIFY Modern Recipe App](https://github.com/workoholyguy/forkify-javascript-static-app)
-Developed a full-stack application featuring a searchable recipe database with user authentication and interactive functionalities.
+```bash
+npm run build
+npm run build-types
+npm run lint
+```
 
-**Technologies:** JavaScript, HTML5, CSS3, Forkify API
+Formatting helpers for non-Astro docs/config assets:
 
----
+```bash
+npm run format
+npm run format:check
+```
 
-### [FITMAP Fitness Tracking Web App](https://github.com/workoholyguy/Fit-Map-Your-Workouts-on-a-Mapp-Web-App--HTML---CSS---JavaScript-)
-Created an interactive app to log running and cycling activities with metrics and map visualizations, ensuring consistent user experience across devices.
+## Quality Gates
 
-**Technologies:** JavaScript, HTML5, CSS3, Leaflet.js
+- `npm run build` builds the static site to `dist/`
+- `npm run build-types` runs strict TypeScript checks
+- `npm run lint` runs the simplified ESLint gate without the broken Astro Prettier integration
 
----
+The previous `eslint-plugin-prettier` + old Astro Prettier plugin path was crashing on `.astro` files. Lint now focuses on a stable ESLint pass, and formatting is kept separate.
 
-### [Real-Time Responsive Digital Fountain](https://github.com/workoholyguy/IOT-DIGITAL-FOUNTAIN-CONTROL-ANDRODI-PYTHON)
-Built an IoT project controlling a digital fountain using environmental data and decision tree models for real-time adjustments.
+## Content and Routing Notes
 
-**Technologies:** Java, Android Studio, Firebase, Python
+- Services are data-driven from `src/content/services`
+- Work pages are data-driven from `src/content/projects`
+- Blog content is in transition: current agency articles live under `src/pages/blog`, while legacy starter content still exists under `src/pages/posts`
+- Main marketing routes include `/services`, `/work`, `/locations`, `/blog`, `/posts`, `/about`, `/pricing`, and `/contact`
 
----
+## Deployment Shape
 
-<!-- GitHub Stats -->
-## 📊 GitHub Stats
+- Production build output is `dist/`
+- Expected CI/install workflow is `npm ci`
+- The site is being prepared for a Git-backed CloudCannon workflow
+- Astro remains the source generator; CloudCannon is intended to manage content edits, not replace the frontend stack
 
-<table>
-  <tr>
-    <td>
-      <img src="https://github-readme-stats.vercel.app/api?username=workoholyguy&show_icons=true&theme=tokyonight">
-    </td>
-    <td>
-      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=workoholyguy&layout=compact&theme=tokyonight">
-    </td>
-  </tr>
-</table>
+## Known Follow-Up For Integration
 
-<!-- Fun Fact -->
-## 🎮 Fun Fact
-
-When I'm not coding, you can find me exploring the latest in IoT gadgets, cooking up a storm in the kitchen, or going for a run to test out my own fitness app!
-
-<!-- Connect with me -->
-## 📫 How to Reach Me
-
-- **LinkedIn:** [linkedin.com/in/omar-madjitov-6b3a33234](https://linkedin.com/in/omar-madjitov-6b3a33234)
-- **Email:** [omadjitov1@icloud.com](mailto:omadjitov1@icloud.com)
-
----
-
-*Let's connect and create something amazing together!*
+- Demo/starter posts still exist under `src/pages/posts` and should be removed or rewritten before launch
+- `src/content/config.ts` defines a `blog` collection, but the current site is still using page-routed markdown instead of `src/content/blog`, which causes a build warning
+- `public/assets/images/grid.svg` is still referenced at build time and needs a real asset or a reference cleanup
+- Old boilerplate and unused component cleanup from Phase 1 section 3 is still pending outside this ownership scope

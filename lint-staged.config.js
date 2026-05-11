@@ -1,5 +1,5 @@
 module.exports = {
-  '*.{js,jsx,ts,tsx}': ['eslint --fix', 'eslint'],
+  '*.{js,jsx,ts,tsx,mjs,astro}': ['eslint --fix', 'eslint'],
   '**/*.ts?(x)': () => 'npm run build-types',
-  '*.json': ['prettier --write'],
+  '*.{json,md,css}': ['prettier --write'],
 };

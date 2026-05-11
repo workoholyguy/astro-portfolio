@@ -1,0 +1,263 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import GradientText from '@/components/ui/GradientText.astro';
+import Button from '@/components/ui/Button.astro';
+import {
+  generateArticleSchema,
+  generateBreadcrumbSchema,
+} from '@/utils/seo';
+
+export interface Props {
+  content: CollectionEntry<'blog'>['data'];
+}
+
+const { content } = Astro.props;
+const { title, description, pubDate, updatedDate, image, imageAlt, tags } =
+  content;
+
+const formattedDate = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+const pubDateISO = pubDate.toISOString();
+const modDateISO = updatedDate ? updatedDate.toISOString() : undefined;
+
+const slot = await Astro.slots.render('default');
+const wordCount = slot.split(/\s+/).length;
+const readTime = Math.ceil(wordCount / 200);
+const canonical = Astro.url.pathname;
+const schema = [
+  generateBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Blog', url: '/blog' },
+    { name: title, url: canonical },
+  ]),
+  generateArticleSchema({
+    title,
+    description,
+    url: canonical,
+    image,
+    datePublished: pubDateISO,
+    dateModified: modDateISO,
+  }),
+];
+---
+
+<BaseLayout
+  title={`${title} | AVID TECH USA Blog`}
+  description={description}
+  canonical={canonical}
+  ogImage={image}
+  ogType="article"
+  publishedTime={pubDateISO}
+  modifiedTime={modDateISO}
+  schema={schema}
+>
+  <section class="pt-32 pb-12 relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute top-0 left-1/4 w-96 h-96 bg-accent-primary/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-accent-orange/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <Container size="md">
+      <nav class="flex items-center gap-2 text-sm text-text-muted mb-8">
+        <a href="/" class="hover:text-accent-primary transition-colors">Home</a>
+        <span>/</span>
+        <a href="/blog" class="hover:text-accent-primary transition-colors">Blog</a>
+        <span>/</span>
+        <span class="text-text-subtle truncate max-w-[200px]">{title}</span>
+      </nav>
+
+      {tags && tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mb-6">
+          {tags.map((tag) => (
+            <span class="px-3 py-1 text-xs font-medium bg-accent-primary/10 text-accent-primary rounded-full">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+        <GradientText>{title}</GradientText>
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-4 text-text-muted mb-8">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <time datetime={pubDateISO}>{formattedDate}</time>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>{readTime} min read</span>
+        </div>
+      </div>
+
+      <p class="text-lg text-text-muted leading-relaxed max-w-2xl">
+        {description}
+      </p>
+    </Container>
+  </section>
+
+  {image && (
+    <section class="pb-12">
+      <Container size="md">
+        <div class="rounded-2xl overflow-hidden border border-white/10">
+          <img
+            src={image}
+            alt={imageAlt || title}
+            width="1200"
+            height="630"
+            class="w-full h-auto object-cover"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </Container>
+    </section>
+  )}
+
+  <article class="pb-20">
+    <Container size="md">
+      <div class="prose prose-invert prose-lg max-w-none">
+        <slot />
+      </div>
+    </Container>
+  </article>
+
+  <section class="py-20 border-t border-white/10">
+    <Container size="md">
+      <div class="glass rounded-2xl p-8 md:p-12">
+        <div class="text-center">
+          <h2 class="text-2xl md:text-3xl font-bold mb-4">
+            Need a site that converts better than the one you have now?
+          </h2>
+          <p class="text-text-muted mb-8 max-w-xl mx-auto">
+            AVID TECH USA builds fast, credible websites for Georgia small businesses that need more qualified leads, cleaner messaging, and fewer dead-end visits.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button href="/contact" variant="primary" size="lg">
+              Request a Quote
+            </Button>
+            <Button href="/services" variant="secondary" size="lg">
+              Explore Services
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="pb-20">
+    <Container size="md">
+      <div class="flex justify-center">
+        <a
+          href="/blog"
+          class="inline-flex items-center gap-2 text-accent-primary hover:text-accent-light transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Back to all articles
+        </a>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose {
+    @apply text-text-muted;
+  }
+
+  .prose h2 {
+    @apply text-2xl md:text-3xl font-bold text-text mt-12 mb-6 scroll-mt-24;
+  }
+
+  .prose h3 {
+    @apply text-xl md:text-2xl font-semibold text-text mt-10 mb-4;
+  }
+
+  .prose h4 {
+    @apply text-lg font-semibold text-text mt-8 mb-3;
+  }
+
+  .prose p {
+    @apply mb-6 leading-relaxed;
+  }
+
+  .prose a {
+    @apply text-accent-primary hover:text-accent-light underline underline-offset-4 transition-colors;
+  }
+
+  .prose strong {
+    @apply text-text font-semibold;
+  }
+
+  .prose ul,
+  .prose ol {
+    @apply mb-6 ml-6 space-y-2;
+  }
+
+  .prose ul {
+    @apply list-disc;
+  }
+
+  .prose ol {
+    @apply list-decimal;
+  }
+
+  .prose li {
+    @apply leading-relaxed;
+  }
+
+  .prose blockquote {
+    @apply border-l-4 border-accent-primary pl-6 py-2 my-8 italic text-text-subtle;
+  }
+
+  .prose code {
+    @apply bg-surface-200 text-accent-primary px-2 py-1 rounded text-sm font-mono;
+  }
+
+  .prose pre {
+    @apply bg-surface-200 border border-white/10 rounded-xl p-6 overflow-x-auto my-8;
+  }
+
+  .prose pre code {
+    @apply bg-transparent p-0 text-text-muted;
+  }
+
+  .prose img {
+    @apply rounded-xl my-8;
+  }
+
+  .prose hr {
+    @apply border-white/10 my-12;
+  }
+
+  .prose table {
+    @apply w-full my-8 text-left;
+  }
+
+  .prose th {
+    @apply bg-surface-200 px-4 py-3 font-semibold text-text border-b border-white/10;
+  }
+
+  .prose td {
+    @apply px-4 py-3 border-b border-white/5;
+  }
+
+  .prose tr:hover td {
+    @apply bg-surface-100;
+  }
+</style>
