@@ -10,6 +10,11 @@ import Breadcrumbs from '../../../../components/seo/Breadcrumbs.astro';
 import { getAllCities, getNearbyCities, getLocationBreadcrumbs } from '../../../../utils/locations';
 import { getCollection } from 'astro:content';
 import { siteConfig } from '../../../../data/site-config';
+import {
+  professionalServiceNode,
+  itemListNode,
+  breadcrumbNode,
+} from '../../../../utils/seo';
 
 export async function getStaticPaths() {
   const cities = getAllCities();
@@ -31,6 +36,28 @@ const seo = {
 
 const breadcrumbs = getLocationBreadcrumbs(city);
 
+const schemaNodes = [
+  professionalServiceNode({
+    city: city.name,
+    state: 'Georgia',
+    stateAbbr: 'GA',
+    idSuffix: city.slug,
+  }),
+  itemListNode({
+    name: `Web design and development services in ${city.name}, GA`,
+    items: sortedServices.map((s) => ({
+      name: s.data.name,
+      url: `/services/${s.data.slug}/`,
+    })),
+  }),
+  breadcrumbNode(
+    breadcrumbs.map((b: { label: string; href: string }) => ({
+      name: b.label,
+      url: b.href,
+    }))
+  ),
+];
+
 const serviceIcons: Record<string, string> = {
   'website-design': '🎨',
   'website-redesign': '🔄',
@@ -44,7 +71,7 @@ const serviceIcons: Record<string, string> = {
 };
 ---
 
-<BaseLayout title={seo.title} description={seo.description}>
+<BaseLayout title={seo.title} description={seo.description} schema={schemaNodes}>
   <Section class="pt-32 pb-8">
     <Container>
       <Breadcrumbs items={breadcrumbs} />

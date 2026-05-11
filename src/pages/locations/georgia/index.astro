@@ -8,6 +8,7 @@ import Button from '../../../components/ui/Button.astro';
 import RevealOnScroll from '../../../components/motion/RevealOnScroll.astro';
 import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
 import { getMetroCities, getOtherCities, sortByPopulation } from '../../../utils/locations';
+import { professionalServiceNode, itemListNode, breadcrumbNode } from '../../../utils/seo';
 
 const metroCities = sortByPopulation(getMetroCities());
 const otherCities = sortByPopulation(getOtherCities());
@@ -22,9 +23,26 @@ const breadcrumbs = [
   { label: 'Locations', href: '/locations' },
   { label: 'Georgia', href: '/locations/georgia' },
 ];
+
+const allGeorgiaCities = [...metroCities, ...otherCities];
+const schemaNodes = [
+  professionalServiceNode(),
+  itemListNode({
+    name: 'Georgia service areas',
+    items: allGeorgiaCities.map((c: { name: string; slug: string }) => ({
+      name: `${c.name}, GA`,
+      url: `/locations/georgia/${c.slug}/`,
+    })),
+  }),
+  breadcrumbNode([
+    { name: 'Home', url: '/' },
+    { name: 'Locations', url: '/locations/' },
+    { name: 'Georgia', url: '/locations/georgia/' },
+  ]),
+];
 ---
 
-<BaseLayout title={seo.title} description={seo.description}>
+<BaseLayout title={seo.title} description={seo.description} schema={schemaNodes}>
   <Section class="pt-32 pb-8">
     <Container>
       <Breadcrumbs items={breadcrumbs} />

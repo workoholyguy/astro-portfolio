@@ -10,7 +10,7 @@ import ServiceIcon from '@/components/ui/ServiceIcon.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import RevealOnScroll from '@/components/motion/RevealOnScroll.astro';
 import CTABannerSection from '@/sections/CTABannerSection.astro';
-import { generateServiceSchema } from '@/utils/seo';
+import { serviceNode, professionalServiceNode, breadcrumbNode } from '@/utils/seo';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -28,16 +28,24 @@ const relatedServices = allServices.filter((s) =>
   data.relatedServices.includes(s.data.slug)
 );
 
-const serviceSchema = generateServiceSchema({
-  name: data.name,
-  description: data.heroDescription,
-  url: `/services/${data.slug}/`,
-  priceRange: `From $${data.pricingRange.from}`,
-});
-
 const breadcrumbItems = [
   { label: 'Services', href: '/services/' },
   { label: data.name, href: `/services/${data.slug}/` },
+];
+
+const schemaNodes = [
+  serviceNode({
+    name: data.name,
+    description: data.heroDescription,
+    url: `/services/${data.slug}/`,
+    priceRange: `From $${data.pricingRange.from}`,
+  }),
+  professionalServiceNode(),
+  breadcrumbNode([
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: data.name, url: `/services/${data.slug}/` },
+  ]),
 ];
 
 const formatPriceRange = ({
@@ -67,7 +75,7 @@ const formatPriceRange = ({
 <BaseLayout
   title={data.seo.title}
   description={data.seo.description}
-  schema={serviceSchema}
+  schema={schemaNodes}
 >
   <Section padding="lg" background="mesh">
     <Container size="xl">

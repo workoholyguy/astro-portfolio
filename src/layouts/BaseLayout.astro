@@ -5,10 +5,7 @@ import Schema from '@/components/seo/Schema.astro';
 import Navbar from '@/partials/Navbar.astro';
 import Footer from '@/partials/Footer.astro';
 import { siteConfig } from '@/data/site-config';
-import {
-  generateOrganizationSchema,
-  generateWebSiteSchema,
-} from '@/utils/seo';
+import { buildGraph, organizationNode, websiteNode } from '@/utils/seo';
 
 interface Props {
   title: string;
@@ -19,7 +16,10 @@ interface Props {
   noindex?: boolean;
   publishedTime?: string;
   modifiedTime?: string;
+  /** Page-specific JSON-LD nodes (merged into a single linked @graph) */
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  prev?: string;
+  next?: string;
   hideNavbar?: boolean;
   hideFooter?: boolean;
 }
@@ -34,17 +34,27 @@ const {
   publishedTime,
   modifiedTime,
   schema,
+  prev,
+  next,
   hideNavbar = false,
   hideFooter = false,
 } = Astro.props;
 
-// Default schemas for all pages
-const defaultSchemas = [generateOrganizationSchema(), generateWebSiteSchema()];
+// Default @graph nodes that every page should expose.
+const defaultNodes = [organizationNode(), websiteNode()];
 
-// Combine default schemas with page-specific schemas
-const allSchemas = schema
-  ? [...defaultSchemas, ...(Array.isArray(schema) ? schema : [schema])]
-  : defaultSchemas;
+// Merge page-specific nodes. Strip any legacy @context from inputs so the
+// graph has a single shared @context at the wrapper level.
+const stripContext = (n: Record<string, unknown>) => {
+  if (!n) return {};
+  const { ['@context']: _, ...rest } = n;
+  return rest;
+};
+const extraNodes = schema
+  ? (Array.isArray(schema) ? schema : [schema]).map(stripContext)
+  : [];
+
+const pageGraph = buildGraph([...defaultNodes, ...extraNodes]);
 ---
 
 <!doctype html>
@@ -76,9 +86,11 @@ const allSchemas = schema
       noindex={noindex}
       publishedTime={publishedTime}
       modifiedTime={modifiedTime}
+      prev={prev}
+      next={next}
     />
 
-    <Schema schema={allSchemas} />
+    <Schema schema={pageGraph} />
 
     <ViewTransitions />
   </head>

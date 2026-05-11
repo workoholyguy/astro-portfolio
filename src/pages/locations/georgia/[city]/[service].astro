@@ -17,6 +17,12 @@ import {
 import { getLocationContent } from '../../../../utils/content-selector';
 import { getCollection, getEntry } from 'astro:content';
 import { siteConfig } from '../../../../data/site-config';
+import {
+  serviceNode,
+  professionalServiceNode,
+  faqNode,
+  breadcrumbNode,
+} from '../../../../utils/seo';
 
 export async function getStaticPaths() {
   const paths = getAllCityServicePaths();
@@ -50,46 +56,32 @@ const seo = {
   description: `${service.shortDescription} Serving businesses in ${city.name}, ${city.stateAbbr}. Get a professional website that attracts local customers.`,
 };
 
-const serviceSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: `${service.name} in ${city.name}`,
-  description: seo.description,
-  provider: {
-    '@type': 'Organization',
-    name: siteConfig.name,
-    url: siteConfig.url,
-  },
-  areaServed: {
-    '@type': 'City',
-    name: city.name,
-    containedInPlace: {
-      '@type': 'State',
-      name: 'Georgia',
-    },
-  },
-  serviceType: service.name,
-};
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: content.faqs.map(faq => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer,
-    },
-  })),
-};
+const schemaNodes = [
+  serviceNode({
+    name: `${service.name} in ${city.name}, GA`,
+    description: seo.description,
+    url: `/locations/georgia/${city.slug}/${service.slug}/`,
+    priceRange: `From $${service.pricingRange.from}`,
+    areaServedName: city.name,
+    areaServedType: 'City',
+  }),
+  professionalServiceNode({
+    city: city.name,
+    state: 'Georgia',
+    stateAbbr: 'GA',
+    idSuffix: city.slug,
+  }),
+  faqNode(content.faqs),
+  breadcrumbNode(
+    breadcrumbs.map((b: { label: string; href: string }) => ({
+      name: b.label,
+      url: b.href,
+    }))
+  ),
+];
 ---
 
-<BaseLayout title={seo.title} description={seo.description}>
-  <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  </Fragment>
+<BaseLayout title={seo.title} description={seo.description} schema={schemaNodes}>
 
   <Section class="pt-32 pb-8">
     <Container>

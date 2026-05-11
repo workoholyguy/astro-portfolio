@@ -10,6 +10,7 @@ import Badge from '@/components/ui/Badge.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import RevealOnScroll from '@/components/motion/RevealOnScroll.astro';
 import CTABannerSection from '@/sections/CTABannerSection.astro';
+import { creativeWorkNode, breadcrumbNode } from '@/utils/seo';
 
 function isPublicPortfolioProject(project) {
   const client = project.data.client?.toLowerCase() ?? '';
@@ -52,6 +53,22 @@ const categoryLabels: Record<string, string> = {
 };
 
 const hostname = data.url ? new URL(data.url).hostname.replace(/^www\./, '') : null;
+
+const schemaNodes = [
+  creativeWorkNode({
+    name: data.name,
+    description: data.description,
+    url: `/work/${data.slug}/`,
+    image: data.image.src,
+    category: data.category,
+  }),
+  breadcrumbNode([
+    { name: 'Home', url: '/' },
+    { name: 'Work', url: '/work/' },
+    { name: data.name, url: `/work/${data.slug}/` },
+  ]),
+];
+
 const projectSnapshot = [
   { label: 'Category', value: categoryLabels[data.category] || data.category },
   { label: 'Client', value: data.client || 'Confidential client' },
@@ -63,6 +80,8 @@ const projectSnapshot = [
 <BaseLayout
   title={`${data.name} | Case Study`}
   description={data.shortDescription}
+  ogImage={data.image.src}
+  schema={schemaNodes}
 >
   <Section padding="lg" background="mesh">
     <Container size="xl">
