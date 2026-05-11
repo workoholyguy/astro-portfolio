@@ -1,0 +1,26 @@
+# Cloudflare Pages redirects — applied before serving static files.
+# Reference: https://developers.cloudflare.com/pages/configuration/redirects/
+
+# Legacy /posts/* slugs (pre-rebrand) -> agency /blog/* equivalents.
+# Permanent so search engines transfer link equity.
+/posts/atlanta-small-business-online-competition  /blog/atlanta-small-business-online-competition  301
+/posts/cheap-website-losing-revenue               /blog/cheap-website-losing-revenue               301
+/posts/core-web-vitals-explained                  /blog/core-web-vitals-explained                  301
+/posts/diy-vs-professional-web-design             /blog/diy-vs-professional-web-design             301
+/posts/georgia-restaurant-website                 /blog/georgia-restaurant-website                 301
+/posts/healthcare-clinic-website-georgia          /blog/healthcare-clinic-website-georgia          301
+/posts/local-seo-checklist-georgia                /blog/local-seo-checklist-georgia                301
+/posts/mobile-first-design-importance             /blog/mobile-first-design-importance             301
+/posts/questions-before-hiring-web-agency         /blog/questions-before-hiring-web-agency         301
+/posts/signs-website-needs-redesign               /blog/signs-website-needs-redesign               301
+/posts/small-business-website-cost-2025           /blog/small-business-website-cost-2025           301
+/posts/ssl-certificates-explained                 /blog/ssl-certificates-explained                 301
+/posts/web-developer-red-flags                    /blog/web-developer-red-flags                    301
+/posts/website-project-client-guide               /blog/website-project-client-guide               301
+/posts/website-speed-losing-customers             /blog/website-speed-losing-customers             301
+
+# Catch-all for any other /posts/* under the old blog
+/posts/*  /blog/:splat  301
+
+# Legacy single-page blog hub
+/posts    /blog                                                                                    301
