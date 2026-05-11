@@ -1,32 +1,21 @@
 ---
-import { siteConfig } from '@/data/site-config';
-
+// Breadcrumb UI only. The BreadcrumbList JSON-LD lives in the per-page @graph
+// emitted by BaseLayout (see breadcrumbNode in src/utils/seo.ts).
 interface BreadcrumbItem {
   label: string;
   href: string;
 }
 
-interface Props {
+export interface Props {
   items: BreadcrumbItem[];
   class?: string;
 }
 
-const { items, class: className = '' } = Astro.props;
+const props: Props = Astro.props;
+const { items, class: className = '' } = props;
 
 // Always include Home as the first item
 const allItems: BreadcrumbItem[] = [{ label: 'Home', href: '/' }, ...items];
-
-// Generate schema
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: allItems.map((item, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    name: item.label,
-    item: new URL(item.href, siteConfig.url).href,
-  })),
-};
 ---
 
 <nav aria-label="Breadcrumb" class:list={['text-sm', className]}>
@@ -52,5 +41,3 @@ const breadcrumbSchema = {
     ))}
   </ol>
 </nav>
-
-<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

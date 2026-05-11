@@ -15,7 +15,7 @@ const {
   as: Tag = 'div',
   href,
   padding = 'md',
-} = Astro.props;
+} = Astro.props as Props;
 
 const isLink = Tag === 'a' && href;
 

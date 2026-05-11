@@ -1,10 +1,9 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import SEOHead from '@/components/seo/SEOHead.astro';
 import Schema from '@/components/seo/Schema.astro';
 import Navbar from '@/partials/Navbar.astro';
 import Footer from '@/partials/Footer.astro';
-import { siteConfig } from '@/data/site-config';
 import { buildGraph, organizationNode, websiteNode } from '@/utils/seo';
 
 interface Props {
@@ -92,7 +91,7 @@ const pageGraph = buildGraph([...defaultNodes, ...extraNodes]);
 
     <Schema schema={pageGraph} />
 
-    <ViewTransitions />
+    <ClientRouter />
   </head>
 
   <body class="bg-surface text-text antialiased">

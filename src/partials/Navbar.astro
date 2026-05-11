@@ -138,19 +138,20 @@ function isActive(href: string): boolean {
 
     if (!navbar || !mobileMenuButton || !mobileMenu || !menuIcon || !closeIcon) return;
 
-    // Scroll behavior - add background on scroll
-    let lastScroll = 0;
+    // Local references that TS can narrow as non-null across closures
+    const nav = navbar;
+    const menuBtn = mobileMenuButton;
+    const menu = mobileMenu;
+    const iconMenu = menuIcon;
+    const iconClose = closeIcon;
 
     function handleScroll() {
       const currentScroll = window.scrollY;
-
       if (currentScroll > 50) {
-        navbar.classList.add('glass', 'shadow-glass');
+        nav.classList.add('glass', 'shadow-glass');
       } else {
-        navbar.classList.remove('glass', 'shadow-glass');
+        nav.classList.remove('glass', 'shadow-glass');
       }
-
-      lastScroll = currentScroll;
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -161,20 +162,17 @@ function isActive(href: string): boolean {
 
     function toggleMenu() {
       isMenuOpen = !isMenuOpen;
-
-      mobileMenu.classList.toggle('hidden', !isMenuOpen);
-      menuIcon.classList.toggle('hidden', isMenuOpen);
-      closeIcon.classList.toggle('hidden', !isMenuOpen);
-      mobileMenuButton.setAttribute('aria-expanded', String(isMenuOpen));
-
-      // Prevent body scroll when menu is open
+      menu.classList.toggle('hidden', !isMenuOpen);
+      iconMenu.classList.toggle('hidden', isMenuOpen);
+      iconClose.classList.toggle('hidden', !isMenuOpen);
+      menuBtn.setAttribute('aria-expanded', String(isMenuOpen));
       document.body.style.overflow = isMenuOpen ? 'hidden' : '';
     }
 
-    mobileMenuButton.addEventListener('click', toggleMenu);
+    menuBtn.addEventListener('click', toggleMenu);
 
     // Close menu on link click
-    mobileMenu.querySelectorAll('a').forEach((link) => {
+    menu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         if (isMenuOpen) toggleMenu();
       });

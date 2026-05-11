@@ -1,11 +1,12 @@
 ---
-interface Props {
+export interface Props {
   class?: string;
   staggerDelay?: number;
   as?: 'div' | 'ul' | 'ol' | 'section';
 }
 
-const { class: className = '', staggerDelay = 80, as: Tag = 'div' } = Astro.props;
+const props: Props = Astro.props;
+const { class: className = '', staggerDelay = 80, as: Tag = 'div' } = props;
 ---
 
 <Tag class:list={[className]} data-stagger data-stagger-delay={staggerDelay}>
