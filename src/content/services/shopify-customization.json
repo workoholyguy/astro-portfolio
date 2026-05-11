@@ -1,72 +1,72 @@
 {
   "slug": "shopify-customization",
   "name": "Shopify Customization",
-  "shortDescription": "Customize your Shopify store to stand out and sell more.",
-  "heroDescription": "Make your Shopify store uniquely yours. We customize themes, add features, and optimize your store for conversions so you can sell more and stand out from competitors.",
+  "shortDescription": "Theme and UX improvements for Shopify stores that need a cleaner brand fit and better conversion flow.",
+  "heroDescription": "We customize Shopify stores for brands that want a better-looking storefront, cleaner product pages, and a smoother shopping experience without rebuilding the entire business.",
   "icon": "shopping-bag",
   "deliverables": [
     {
-      "title": "Theme Customization",
-      "description": "Modify your theme to match your brand perfectly"
+      "title": "Theme Section Customization",
+      "description": "Homepage, collection, and product-page adjustments tailored to your brand"
     },
     {
-      "title": "Custom Features",
-      "description": "Add functionality your theme doesn't have"
+      "title": "Storefront UX Improvements",
+      "description": "Cleaner page flow, merchandising, and calls-to-action where the current theme falls short"
     },
     {
-      "title": "Conversion Optimization",
-      "description": "Improve product pages and checkout flow"
+      "title": "Product & Collection Page Cleanup",
+      "description": "Better presentation for products, trust details, and conversion-focused content blocks"
     },
     {
-      "title": "Mobile Optimization",
-      "description": "Ensure great shopping experience on phones"
+      "title": "App & Integration Setup",
+      "description": "Support for the Shopify apps or integrations that are worth the complexity"
     },
     {
-      "title": "App Integration",
-      "description": "Connect and configure essential Shopify apps"
+      "title": "Mobile & Speed Review",
+      "description": "Targeted improvements for how the store performs on phones and slower connections"
     },
     {
-      "title": "Speed Optimization",
-      "description": "Make your store load faster for better sales"
+      "title": "Launch QA",
+      "description": "Testing before changes go live so important storefront flows do not break"
     }
   ],
   "whoItsFor": [
-    "Shopify store owners wanting a unique look",
-    "E-commerce businesses not happy with their theme",
-    "Stores needing custom features or functionality",
-    "Anyone wanting to improve their conversion rates"
+    "Shopify store owners who have outgrown the default feel of their theme",
+    "Brands that need better product pages, merchandising, or mobile UX",
+    "Stores that want custom polish without a full replatform",
+    "Owners who need focused storefront improvements before bigger ecommerce work"
   ],
   "process": [
     {
       "step": 1,
       "title": "Review",
-      "description": "We audit your current store and discuss goals"
+      "description": "We review the current theme, storefront friction, and business goals"
     },
     {
       "step": 2,
       "title": "Plan",
-      "description": "We outline customizations and features needed"
+      "description": "We define the customizations worth doing now versus later"
     },
     {
       "step": 3,
       "title": "Customize",
-      "description": "We implement changes on a staging environment"
+      "description": "We implement the approved theme and UX changes"
     },
     {
       "step": 4,
       "title": "Launch",
-      "description": "We deploy to your live store and test"
+      "description": "We test, publish, and review the updated storefront experience"
     }
   ],
   "pricingRange": {
     "from": 1500,
-    "to": 5000,
+    "to": 4500,
     "unit": "project"
   },
-  "relatedServices": ["website-design", "speed-technical-seo", "analytics-tracking"],
+  "relatedServices": ["brand-starter-kit", "analytics-tracking", "speed-technical-seo"],
   "seo": {
-    "title": "Shopify Customization Services",
-    "description": "Custom Shopify theme design and development. Make your store unique, fast, and optimized for conversions."
+    "title": "Shopify Customization | AVID TECH USA",
+    "description": "Shopify customization for brands that need a better storefront, cleaner product pages, and stronger conversion flow."
   },
   "order": 7
 }

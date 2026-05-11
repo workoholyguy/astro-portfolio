@@ -1,5 +1,14 @@
 import { siteConfig } from '@/data/site-config';
 
+const BRAND_ASSET_PATHS = {
+  logo: '/assets/images/logo.png',
+  defaultOgImage: siteConfig.seo.defaultOgImage,
+} as const;
+
+function absoluteAssetUrl(assetPath: string) {
+  return new URL(assetPath, siteConfig.url).href;
+}
+
 /**
  * Generate Organization schema
  */
@@ -9,7 +18,7 @@ export function generateOrganizationSchema() {
     '@type': 'Organization',
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/assets/images/logo.png`,
+    logo: absoluteAssetUrl(BRAND_ASSET_PATHS.logo),
     sameAs: [
       siteConfig.social.github,
       siteConfig.social.linkedin,
@@ -159,7 +168,7 @@ export function generateArticleSchema(article: {
     url: `${siteConfig.url}${article.url}`,
     image: article.image
       ? `${siteConfig.url}${article.image}`
-      : `${siteConfig.url}/assets/images/og-default.png`,
+      : absoluteAssetUrl(BRAND_ASSET_PATHS.defaultOgImage),
     datePublished: article.datePublished,
     dateModified: article.dateModified || article.datePublished,
     author: {
@@ -171,7 +180,7 @@ export function generateArticleSchema(article: {
       name: siteConfig.name,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteConfig.url}/assets/images/logo.png`,
+        url: absoluteAssetUrl(BRAND_ASSET_PATHS.logo),
       },
     },
   };

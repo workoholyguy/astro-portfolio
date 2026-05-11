@@ -1,72 +1,72 @@
 {
   "slug": "local-seo",
   "name": "Local SEO Setup",
-  "shortDescription": "Get found by local customers searching for your services online.",
-  "heroDescription": "Help local customers find your business when they search online. We set up your on-site SEO foundations, Google Business Profile, and local citations to boost your visibility.",
+  "shortDescription": "Local SEO foundations that help Georgia customers find your business in search and maps.",
+  "heroDescription": "We set up the on-site and local signals that matter most for service-area and brick-and-mortar businesses, so your website and Google presence work together instead of fighting each other.",
   "icon": "map-pin",
   "deliverables": [
     {
-      "title": "On-Site SEO",
-      "description": "Optimized titles, meta descriptions, and content structure"
+      "title": "Local Keyword & Page Mapping",
+      "description": "A plan for which services and locations should be targeted on which pages"
     },
     {
-      "title": "Google Business Profile",
-      "description": "Setup and optimization of your GBP listing"
+      "title": "On-Page Local SEO",
+      "description": "Title, heading, internal-linking, and content updates aligned to local search intent"
     },
     {
-      "title": "Local Citations",
-      "description": "Consistent NAP across key directories"
+      "title": "Google Business Profile Guidance",
+      "description": "Setup or optimization support for the profile details that influence local visibility"
     },
     {
-      "title": "Schema Markup",
-      "description": "LocalBusiness and Service schema for rich results"
+      "title": "Local Schema Markup",
+      "description": "Structured data for your business, service pages, and key local signals"
     },
     {
-      "title": "Location Pages",
-      "description": "Dedicated pages for each service area"
+      "title": "Citation & NAP Review",
+      "description": "A cleanup plan for name, address, and phone consistency where it matters"
     },
     {
-      "title": "Internal Linking",
-      "description": "Strategic links to boost page authority"
+      "title": "Location or Service-Area Support",
+      "description": "Recommendations or implementation for local landing pages when they are needed"
     }
   ],
   "whoItsFor": [
-    "Local service businesses (plumbers, dentists, lawyers, etc.)",
-    "Businesses wanting more calls and leads from Google",
-    "Companies serving specific geographic areas",
-    "New businesses establishing their online presence"
+    "Local service businesses that rely on calls, appointments, or quote requests",
+    "Clinics, practices, and offices serving one or more Georgia markets",
+    "Businesses expanding into nearby cities or service areas",
+    "Owners who want a stronger local search foundation before paying for ongoing SEO"
   ],
   "process": [
     {
       "step": 1,
       "title": "Audit",
-      "description": "We analyze your current local search presence"
+      "description": "We review your current site and local search footprint for the biggest gaps"
     },
     {
       "step": 2,
       "title": "Strategy",
-      "description": "We create a plan based on your target areas"
+      "description": "We map the target services, locations, and local priorities"
     },
     {
       "step": 3,
       "title": "Implementation",
-      "description": "We optimize your site and set up profiles"
+      "description": "We update the site and local signals that deserve attention first"
     },
     {
       "step": 4,
       "title": "Handoff",
-      "description": "We provide guidance on maintaining rankings"
+      "description": "We document what was done and what should continue over time"
     }
   ],
   "pricingRange": {
-    "from": 1000,
-    "to": 3000,
+    "from": 900,
+    "to": 2400,
     "unit": "project"
   },
   "relatedServices": ["website-design", "speed-technical-seo", "analytics-tracking"],
   "seo": {
-    "title": "Local SEO Setup Services",
-    "description": "Help local customers find your business online. Professional local SEO setup including on-site optimization, Google Business Profile, and local citations."
+    "title": "Local SEO Setup | AVID TECH USA",
+    "description": "Local SEO setup for Georgia small businesses, including on-page optimization, Google Business Profile guidance, schema, and location support."
   },
   "order": 5
 }

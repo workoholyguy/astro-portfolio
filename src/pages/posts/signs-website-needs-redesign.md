@@ -1,5 +1,5 @@
 ---
-layout: '@/templates/BasePost.astro'
+layout: '@/templates/BlogPostLayout.astro'
 title: 5 Signs Your Business Website Needs a Redesign
 description: Is your website hurting your business? Learn the warning signs that indicate it's time for a website redesign and what to do about it.
 pubDate: 2025-01-13T00:00:00Z

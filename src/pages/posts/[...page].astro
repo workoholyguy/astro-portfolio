@@ -1,58 +1,27 @@
 ---
-import type {
-  FrontmatterPage,
-  IFrontmatter,
-} from "astro-boilerplate-components";
-import {
-  BlogGallery,
-  NewerOlderPagination,
-  PaginationHeader,
-  Section,
-} from "astro-boilerplate-components";
-
-import { CTA } from "@/partials/CTA";
-import Base from "@/templates/Base.astro";
-import { sortByDate } from "@/utils/Posts";
+import { getPostSlug, getPublishedPosts, type BlogFrontmatter } from '@/utils/Posts';
 
 type GetStaticPaths = {
   paginate: any;
-}; // Overrides `GetStaticPathsOptions` types from Astro
+};
 
-export async function getStaticPaths({ paginate }: GetStaticPaths) {
-  const allPosts = await Astro.glob<IFrontmatter>("./*.md");
-  const sortedPosts = sortByDate(allPosts);
+export async function getStaticPaths(_: GetStaticPaths) {
+  const allPosts = await Astro.glob<BlogFrontmatter>('../blog/*.md');
+  const publishedPosts = getPublishedPosts(allPosts);
+  const pageSize = 6;
+  const totalPages = Math.ceil(publishedPosts.length / pageSize);
 
-  // Return a paginated collection of paths for all posts
-  return paginate(sortedPosts, { pageSize: 6 });
+  return [
+    { params: { page: undefined } },
+    ...publishedPosts.map((post) => ({
+      params: { page: getPostSlug(post) },
+    })),
+    ...Array.from({ length: Math.max(totalPages - 1, 0) }, (_, index) => ({
+      params: { page: String(index + 2) },
+    })),
+  ];
 }
 
-interface Props {
-  page: FrontmatterPage;
-}
-
-const { page } = Astro.props as Props;
-const titleSuffix = ` | AVID TECH USA`;
-const titleBase = page.currentPage === 1 ? 'Web Design & Business Blog' : `Blog - Page ${page.currentPage}`;
-const title = titleBase + titleSuffix;
-const description =
-  "Tips, guides, and insights for small business owners looking to build a better online presence. Web design, SEO, and digital marketing advice.";
+const path = Astro.params.page ? `/blog/${Astro.params.page}` : '/blog';
+return Astro.redirect(path, 301);
 ---
-
-<Base head={{ title, description }}>
-  <Section>
-    <PaginationHeader
-      title="Web Design & Business Blog"
-      description="Tips, guides, and insights for small business owners looking to build a better online presence."
-    />
-  </Section>
-
-  <Section>
-    <BlogGallery postList={page.data} />
-  </Section>
-
-  <Section>
-    <NewerOlderPagination page={page} />
-  </Section>
-
-  <CTA />
-</Base>

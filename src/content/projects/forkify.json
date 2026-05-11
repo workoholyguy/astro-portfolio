@@ -2,24 +2,25 @@
   "slug": "forkify",
   "name": "FORKIFY",
   "client": "Personal Project",
-  "description": "A modern recipe web application with search functionality, favorites system, and user-uploaded recipes. Built with vanilla JavaScript to demonstrate core web development skills without framework dependencies.",
-  "shortDescription": "Modern recipe search and management app",
+  "description": "A recipe discovery demo application built to practice core frontend patterns without a framework. It covers search, saved recipes, and user-submitted content flows.",
+  "shortDescription": "Vanilla JavaScript recipe discovery demo",
   "url": "https://github.com/workoholyguy/forkify-javascript-static-app",
   "image": {
     "src": "/assets/images/forkify-project-icon.png",
     "alt": "FORKIFY recipe application"
   },
   "thumbnail": "/assets/images/forkify-project-icon.png",
-  "tags": ["Web App", "JavaScript", "API Integration"],
+  "tags": ["JavaScript", "Product Demo", "API Integration"],
   "category": "web-app",
   "featured": false,
-  "order": 9,
+  "order": 10,
   "deliverables": [
-    "Recipe search functionality",
-    "Favorites and bookmarks system",
-    "User recipe uploads",
-    "Responsive design",
-    "API integration",
+    "Search-driven recipe interface",
+    "Saved recipe and bookmark flows",
+    "User-submitted recipe handling",
+    "Responsive frontend layout",
+    "Third-party API integration",
     "Local storage persistence"
-  ]
+  ],
+  "results": "Validated client-side state, API integration, and local persistence patterns in a polished demo experience."
 }

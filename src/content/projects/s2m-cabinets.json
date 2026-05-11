@@ -2,25 +2,25 @@
   "slug": "s2m-cabinets",
   "name": "S2M Cabinets",
   "client": "S2M Cabinets",
-  "description": "A professional website for a custom cabinetry business showcasing their craftsmanship, portfolio of completed projects, and easy ways for homeowners to request quotes for their kitchen and bathroom renovations.",
-  "shortDescription": "Custom cabinetry business website with project gallery",
+  "description": "A premium showroom website for a North Atlanta cabinetry and remodeling company. The site highlights finished kitchen work, reinforces craftsmanship, and funnels homeowners toward quote and showroom visits.",
+  "shortDescription": "Cabinet showroom website focused on quotes and gallery browsing",
   "url": "https://s2mcabinets.com",
   "image": {
-    "src": "/assets/images/projects/s2m-cabinets.png",
-    "alt": "S2M Cabinets website homepage"
+    "src": "/assets/images/projects/s2m-cabinets.svg",
+    "alt": "S2M Cabinets website mockup"
   },
-  "thumbnail": "/assets/images/projects/s2m-cabinets-thumb.png",
-  "tags": ["Home Services", "Web Design", "Lead Generation"],
+  "thumbnail": "/assets/images/projects/s2m-cabinets.svg",
+  "tags": ["Home Services", "Showroom Website", "Lead Generation"],
   "category": "website",
   "featured": true,
   "order": 3,
   "deliverables": [
-    "Custom website design",
-    "Project gallery with filtering",
-    "Quote request form",
-    "Service area pages",
-    "Mobile responsive design",
-    "Local SEO setup"
+    "Premium website design system",
+    "Project gallery and showroom presentation",
+    "Quote-request conversion flow",
+    "Service and remodeling content structure",
+    "Mobile-responsive frontend build",
+    "Local SEO-ready site architecture"
   ],
-  "results": "Established strong online presence and streamlined quote request process for potential customers."
+  "results": "Created a stronger premium presence for the showroom, with clearer project discovery and an easier path to consultations."
 }

@@ -2,25 +2,25 @@
   "slug": "ultrasound-georgia",
   "name": "UltraSound Georgia",
   "client": "UltraSound Georgia",
-  "description": "A fully responsive medical clinic website featuring appointment scheduling, service information, and SEO optimization. Built to help expectant parents easily find and book ultrasound services.",
-  "shortDescription": "Medical clinic website with appointment scheduling",
+  "description": "A clinic website for diagnostic ultrasound services across North Georgia. Built to present medical services clearly, introduce the doctor, and make contact and appointment requests straightforward.",
+  "shortDescription": "Diagnostic ultrasound clinic website with service-led navigation",
   "url": "https://www.ultrasoundgeorgia.com",
   "image": {
-    "src": "/assets/images/ultrasound-machine.png",
-    "alt": "UltraSound Georgia website"
+    "src": "/assets/images/projects/ultrasound-georgia.svg",
+    "alt": "UltraSound Georgia website mockup"
   },
-  "thumbnail": "/assets/images/ultrasound-machine.png",
-  "tags": ["Healthcare", "Web Design", "Local SEO"],
+  "thumbnail": "/assets/images/projects/ultrasound-georgia.svg",
+  "tags": ["Healthcare", "Appointment Booking", "Local SEO"],
   "category": "website",
   "featured": true,
   "order": 4,
   "deliverables": [
-    "Responsive website design",
-    "Online appointment scheduling",
-    "Service information pages",
-    "Contact and location pages",
-    "SEO optimization",
-    "Mobile-friendly design"
+    "Responsive medical website design",
+    "Service-focused information architecture",
+    "Doctor credibility and bio content",
+    "Contact and appointment request paths",
+    "Mobile-friendly clinic UX",
+    "Local SEO-ready page structure"
   ],
-  "results": "Improved online visibility and streamlined appointment booking process for patients."
+  "results": "Delivered a service-driven clinic website that makes specialties, credentials, and contact paths easier to understand for prospective patients."
 }

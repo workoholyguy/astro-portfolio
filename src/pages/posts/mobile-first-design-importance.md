@@ -1,5 +1,5 @@
 ---
-layout: '@/templates/BasePost.astro'
+layout: '@/templates/BlogPostLayout.astro'
 title: Mobile-First Design - Why 70% of Your Visitors Are on Their Phone
 description: Most of your website visitors are on mobile devices. Learn what mobile-first design means and why it's essential for your business website.
 pubDate: 2025-01-06T00:00:00Z

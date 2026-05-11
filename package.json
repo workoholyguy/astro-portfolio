@@ -1,15 +1,19 @@
 {
-  "name": "astro-boilerplate",
+  "name": "avid-tech-usa-site",
   "version": "1.0.0",
   "private": true,
+  "description": "AVID TECH USA Astro agency site for services, work, locations, and blog content.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "clean": "rimraf dist",
-    "lint": "eslint --ext .js,.jsx,.ts,.tsx,.astro .",
+    "lint": "eslint --cache --cache-location node_modules/.cache/eslint/.eslintcache --ext .js,.jsx,.ts,.tsx,.astro .",
+    "lint:fix": "npm run lint -- --fix",
     "build-types": "tsc --noEmit --pretty",
+    "format": "prettier --write \"**/*.{css,json,md}\"",
+    "format:check": "prettier --check \"**/*.{css,json,md}\"",
     "prepare": "husky install"
   },
   "devDependencies": {
@@ -58,8 +62,11 @@
     "react": "^18.3.1",
     "react-dom": "^18.2.0"
   },
-  "volta": {
-    "node": "16.15.1"
+  "engines": {
+    "node": ">=20"
   },
-  "author": "Ixartz (https://github.com/ixartz)"
+  "volta": {
+    "node": "22.14.0"
+  },
+  "author": "AVID TECH USA"
 }

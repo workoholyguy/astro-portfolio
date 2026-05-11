@@ -199,6 +199,11 @@ declare module 'astro:content' {
   collection: "projects";
   data: InferEntrySchema<"projects">
 };
+"grindbeast-equipment": {
+	id: "grindbeast-equipment";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
 "holly-handy-hub": {
 	id: "holly-handy-hub";
   collection: "projects";

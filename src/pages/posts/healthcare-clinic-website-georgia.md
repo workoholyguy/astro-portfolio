@@ -1,5 +1,5 @@
 ---
-layout: '@/templates/BasePost.astro'
+layout: '@/templates/BlogPostLayout.astro'
 title: Website Must-Haves for Healthcare Clinics in Georgia
 description: Essential features every medical practice, dental office, and healthcare clinic in Georgia needs on their website to attract and convert patients.
 pubDate: 2025-01-09T00:00:00Z

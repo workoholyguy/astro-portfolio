@@ -7,8 +7,9 @@ import GradientText from '../../../../components/ui/GradientText.astro';
 import Button from '../../../../components/ui/Button.astro';
 import RevealOnScroll from '../../../../components/motion/RevealOnScroll.astro';
 import Breadcrumbs from '../../../../components/seo/Breadcrumbs.astro';
-import { getAllCities, getCityBySlug, getNearbyCities, getLocationBreadcrumbs } from '../../../../utils/locations';
+import { getAllCities, getNearbyCities, getLocationBreadcrumbs } from '../../../../utils/locations';
 import { getCollection } from 'astro:content';
+import { siteConfig } from '../../../../data/site-config';
 
 export async function getStaticPaths() {
   const cities = getAllCities();
@@ -24,8 +25,8 @@ const services = await getCollection('services');
 const sortedServices = services.sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
 
 const seo = {
-  title: `Web Design & Development in ${city.name}, ${city.stateAbbr} | Professional Services`,
-  description: `Professional web design, development, SEO, and digital marketing services for businesses in ${city.name}, Georgia. Get a custom website that grows your business.`,
+  title: `Web Design & Development for Businesses in ${city.name}, ${city.stateAbbr} | ${siteConfig.name}`,
+  description: `${siteConfig.name} serves businesses in ${city.name}, Georgia with web design, development, SEO, and digital marketing support built for growth.`,
 };
 
 const breadcrumbs = getLocationBreadcrumbs(city);
@@ -51,16 +52,43 @@ const serviceIcons: Record<string, string> = {
       <RevealOnScroll>
         <div class="text-center max-w-3xl mx-auto mb-16">
           <p class="text-accent-primary text-sm font-medium tracking-wider uppercase mb-4">
-            {city.stateAbbr} Web Services
+            Georgia Service Area
           </p>
           <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-            Web Services in <GradientText>{city.name}</GradientText>
+            Serving Businesses in <GradientText>{city.name}</GradientText>, Georgia
           </h1>
-          <p class="text-text-muted text-lg">
-            Professional web design, development, and digital marketing services for
-            businesses in {city.name}, Georgia. We help local companies establish a strong
-            online presence and attract more customers.
+          <p class="text-text-muted text-lg mb-6">
+            {siteConfig.name} works with businesses in {city.name} through a remote-first
+            process that keeps projects direct, efficient, and honest. We help local
+            companies build a stronger online presence, generate better leads, and improve
+            the performance of the websites they rely on.
           </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button href="/contact" variant="primary" size="lg">
+              Get a Free Quote
+            </Button>
+            <Button href="/locations/georgia" variant="secondary" size="lg">
+              Browse Georgia Cities
+            </Button>
+          </div>
+        </div>
+      </RevealOnScroll>
+    </Container>
+  </Section>
+
+  <Section class="pb-8">
+    <Container size="sm">
+      <RevealOnScroll>
+        <div class="flex flex-wrap justify-center gap-3 text-sm">
+          <a href="/locations" class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            All Service Areas
+          </a>
+          <a href="/locations/georgia" class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            Georgia Hub
+          </a>
+          <a href="/services/website-design" class="px-4 py-2 rounded-full glass hover:bg-white/10 transition-colors">
+            Core Services
+          </a>
         </div>
       </RevealOnScroll>
     </Container>
@@ -69,7 +97,7 @@ const serviceIcons: Record<string, string> = {
   <Section class="pb-16">
     <Container>
       <RevealOnScroll>
-        <h2 class="text-2xl font-bold mb-8">Our Services in {city.name}</h2>
+        <h2 class="text-2xl font-bold mb-8">Services We Offer for {city.name} Businesses</h2>
       </RevealOnScroll>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -85,7 +113,7 @@ const serviceIcons: Record<string, string> = {
                   <h3 class="text-lg font-semibold group-hover:text-accent-primary transition-colors">
                     {service.data.name}
                   </h3>
-                  <p class="text-text-subtle text-sm">in {city.name}</p>
+                  <p class="text-text-subtle text-sm">Serving {city.name} businesses</p>
                 </div>
               </div>
               <p class="text-text-muted text-sm flex-1 mb-4">
@@ -118,8 +146,13 @@ const serviceIcons: Record<string, string> = {
           <div class="flex flex-col md:flex-row gap-8">
             <div class="flex-1">
               <h2 class="text-2xl font-bold mb-4">
-                Why Choose Us for Your {city.name} Business?
+                Why {city.name} Businesses Work With {siteConfig.name}
               </h2>
+              <p class="text-text-muted mb-6">
+                We support companies in {city.name} without pretending to maintain a
+                storefront in every market. You get senior strategy, design, development,
+                and follow-through through a streamlined remote process.
+              </p>
               <ul class="space-y-3">
                 <li class="flex items-start gap-3">
                   <svg class="w-5 h-5 text-accent-primary mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -171,7 +204,7 @@ const serviceIcons: Record<string, string> = {
     <Section class="pb-16">
       <Container>
         <RevealOnScroll>
-          <h2 class="text-2xl font-bold mb-6">Nearby Cities We Serve</h2>
+          <h2 class="text-2xl font-bold mb-6">Nearby Georgia Cities We Also Serve</h2>
         </RevealOnScroll>
         <div class="flex flex-wrap gap-3">
           {nearbyCities.map((nearbyCity, index) => (
@@ -197,15 +230,15 @@ const serviceIcons: Record<string, string> = {
             Ready to Grow Your {city.name} Business?
           </h2>
           <p class="text-text-muted mb-8 max-w-xl mx-auto">
-            Let's discuss how we can help your business succeed online. Get a free
-            consultation and quote for your project.
+            Let&apos;s talk through your goals and the right scope for your {city.name}
+            business. Get a free consultation and a practical quote for your project.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <Button href="/contact" variant="primary" size="lg">
               Start Your Project
             </Button>
-            <Button href="/work" variant="secondary" size="lg">
-              View Our Work
+            <Button href="/locations/georgia" variant="secondary" size="lg">
+              Explore Georgia Service Areas
             </Button>
           </div>
         </GlassCard>

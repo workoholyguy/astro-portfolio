@@ -2,24 +2,25 @@
   "slug": "7lines",
   "name": "7Lines",
   "client": "7Lines Inc",
-  "description": "A minimalist logistics organization web application built with Next.js and TypeScript. Designed for rapid iteration and scalability with a clean, efficient codebase.",
-  "shortDescription": "Logistics organization web application",
+  "description": "A logistics operations web app concept focused on organized workflows, lightweight UI, and maintainable frontend architecture.",
+  "shortDescription": "Logistics operations web app concept",
   "url": "https://github.com/workoholyguy/7lines",
   "image": {
     "src": "/assets/images/7linesinc_icon.png",
     "alt": "7Lines application"
   },
   "thumbnail": "/assets/images/7linesinc_icon.png",
-  "tags": ["Web App", "Next.js", "TypeScript"],
+  "tags": ["Operations", "Next.js", "TypeScript"],
   "category": "web-app",
   "featured": false,
-  "order": 8,
+  "order": 7,
   "deliverables": [
-    "Next.js application setup",
-    "TypeScript configuration",
-    "Tailwind CSS styling",
-    "Vercel deployment",
-    "Clean architecture",
-    "Documentation"
-  ]
+    "Next.js application architecture",
+    "TypeScript-based frontend implementation",
+    "Responsive Tailwind interface system",
+    "Workflow-oriented dashboard patterns",
+    "Scalable component structure",
+    "Project documentation"
+  ],
+  "results": "Produced a clean operational UI foundation for organizing logistics workflows and future feature expansion."
 }

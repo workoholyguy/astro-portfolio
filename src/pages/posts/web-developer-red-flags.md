@@ -1,5 +1,5 @@
 ---
-layout: '@/templates/BasePost.astro'
+layout: '@/templates/BlogPostLayout.astro'
 title: Red Flags When Choosing a Web Developer (And How to Avoid Scams)
 description: Learn the warning signs of bad web developers and agencies. Protect your business from common scams and find a reliable partner for your website.
 pubDate: 2025-01-02T00:00:00Z

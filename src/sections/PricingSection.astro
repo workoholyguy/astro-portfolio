@@ -8,51 +8,51 @@ import RevealOnScroll from '@/components/motion/RevealOnScroll.astro';
 
 const pricingTiers = [
   {
-    name: 'Starter Website',
-    description: 'Perfect for small businesses just getting started online',
+    name: 'Launch Site',
+    description: 'A clean custom website for a small business that needs a credible online presence fast.',
     price: '$2,500',
     suffix: 'starting at',
     features: [
-      '5-7 page custom website',
-      'Mobile responsive design',
-      'Contact form setup',
-      'Basic SEO setup',
-      '2 rounds of revisions',
-      '30-day support',
+      'Homepage plus core service pages',
+      'Mobile-first custom design and build',
+      'Lead form or quote request flow',
+      'On-page SEO foundations',
+      'Launch QA and handoff support',
+      'Best for new businesses and simple brochure sites',
     ],
-    cta: 'Get Started',
+    cta: 'Ask About Launch Sites',
     highlighted: false,
   },
   {
-    name: 'Professional',
-    description: 'Ideal for growing businesses that need more features',
-    price: '$5,000',
+    name: 'Growth Website',
+    description: 'For businesses that need stronger messaging, more pages, and clearer conversion paths.',
+    price: '$4,500',
     suffix: 'starting at',
     features: [
-      '10-15 page custom website',
-      'Advanced design & animations',
-      'Content management system',
-      'Full SEO optimization',
-      'Analytics setup',
-      '90-day support',
+      'Expanded service architecture and key landing pages',
+      'Conversion-focused homepage and CTA sections',
+      'Local SEO structure and schema basics',
+      'Analytics and conversion tracking setup',
+      'Content polish and launch support',
+      'Best for established Georgia service businesses',
     ],
-    cta: 'Most Popular',
+    cta: 'Request a Growth Quote',
     highlighted: true,
   },
   {
-    name: 'E-commerce',
-    description: 'For businesses ready to sell products online',
+    name: 'Ecommerce / Custom Scope',
+    description: 'For Shopify stores or more complex builds that need custom functionality and deeper QA.',
     price: '$7,500',
     suffix: 'starting at',
     features: [
-      'Shopify or custom store',
-      'Product catalog setup',
-      'Payment processing',
-      'Inventory management',
-      'Conversion optimization',
-      '90-day support',
+      'Shopify customization or advanced website scope',
+      'Storefront, product, or booking-flow improvements',
+      'Technical SEO and performance review',
+      'Integration setup and launch testing',
+      'Post-launch training and support window',
+      'Best for ecommerce or specialized requirements',
     ],
-    cta: 'Get Started',
+    cta: 'Discuss Custom Scope',
     highlighted: false,
   },
 ];
@@ -74,13 +74,13 @@ const pricingTiers = [
       </RevealOnScroll>
       <RevealOnScroll delay={200}>
         <p class="text-lg text-text-muted">
-          No hidden fees, no surprises. Every project is unique, but here are
-          typical starting points to help you budget.
+          Real starting points for common website scopes. Final pricing depends on
+          pages, content, integrations, and how much we are rebuilding.
         </p>
       </RevealOnScroll>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 gap-8 max-w-5xl mx-auto md:grid-cols-3">
       {pricingTiers.map((tier, index) => (
         <RevealOnScroll delay={index * 100}>
           <div class:list={[
@@ -90,7 +90,7 @@ const pricingTiers = [
             {tier.highlighted && (
               <div class="absolute -top-4 left-1/2 -translate-x-1/2">
                 <span class="px-4 py-1 text-xs font-semibold bg-gradient-primary text-surface rounded-full">
-                  Most Popular
+                  Best Fit
                 </span>
               </div>
             )}
@@ -137,9 +137,13 @@ const pricingTiers = [
     </div>
 
     <RevealOnScroll delay={400}>
-      <p class="text-center text-text-muted text-sm mt-12 max-w-2xl mx-auto">
-        Need something custom? Every business is different. <a href="/contact" class="text-accent-primary hover:underline">Get in touch</a> for a personalized quote based on your specific needs.
-      </p>
+      <div class="mx-auto mt-12 max-w-3xl rounded-2xl border border-white/10 bg-white/5 px-6 py-5 text-center">
+        <p class="text-text-muted text-sm leading-relaxed">
+          Ongoing care plans start at <span class="text-text font-medium">$99/month</span>.
+          Landing pages, tracking setups, brand starter kits, and technical SEO projects
+          are quoted separately based on scope. <a href="/contact" class="text-accent-primary hover:underline">Tell us what you need</a> and we will recommend the right starting point.
+        </p>
+      </div>
     </RevealOnScroll>
   </Container>
 </Section>

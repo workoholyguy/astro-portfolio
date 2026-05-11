@@ -1,5 +1,5 @@
 ---
-layout: '@/templates/BasePost.astro'
+layout: '@/templates/BlogPostLayout.astro'
 title: SSL Certificates Explained - Why Your Website Needs HTTPS
 description: What is an SSL certificate, why does your website need one, and how do you get it? A simple explanation for business owners.
 pubDate: 2025-01-05T00:00:00Z

@@ -2,24 +2,25 @@
   "slug": "holly-handy-hub",
   "name": "Holly Handy Hub",
   "client": "Internal Project",
-  "description": "A community platform for home improvement enthusiasts to share ideas, find inspiration, and connect with other makers. Built with React and Supabase for real-time features and seamless user interactions.",
-  "shortDescription": "Home improvement community platform",
+  "description": "A community platform concept for DIY and home-improvement enthusiasts, with sharing, uploads, and real-time interaction features.",
+  "shortDescription": "Home-improvement community platform concept",
   "url": "https://holyhandyhub.netlify.app",
   "image": {
     "src": "/assets/images/hhh-project-icon.png",
     "alt": "Holly Handy Hub platform"
   },
   "thumbnail": "/assets/images/hhh-project-icon.png",
-  "tags": ["Web App", "React", "Supabase"],
+  "tags": ["Community Platform", "React", "Supabase"],
   "category": "web-app",
   "featured": false,
-  "order": 7,
+  "order": 9,
   "deliverables": [
-    "Community platform development",
-    "User authentication with Supabase",
-    "Project sharing features",
-    "Real-time interactions",
-    "Responsive design",
-    "Image upload and gallery"
-  ]
+    "Community platform experience design",
+    "Supabase authentication flows",
+    "Project sharing and discovery features",
+    "Real-time interaction patterns",
+    "Responsive interface system",
+    "Media upload and gallery support"
+  ],
+  "results": "Prototyped a community product experience with account flows, media sharing, and interactive discussion features."
 }

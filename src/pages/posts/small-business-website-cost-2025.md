@@ -1,5 +1,5 @@
 ---
-layout: '@/templates/BasePost.astro'
+layout: '@/templates/BlogPostLayout.astro'
 title: How Much Does a Small Business Website Cost in 2025?
 description: Get realistic website pricing for small businesses. Learn what affects cost, what you should budget, and how to get the best value for your investment.
 pubDate: 2025-01-15T00:00:00Z
