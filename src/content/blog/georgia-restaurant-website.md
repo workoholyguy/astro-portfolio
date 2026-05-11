@@ -1,5 +1,4 @@
 ---
-layout: '@/templates/BlogPostLayout.astro'
 title: Why Every Georgia Restaurant Needs a Modern Website (Not Just Facebook)
 description: A Facebook page isn't enough anymore. Learn why Georgia restaurants need their own website and what features matter most for driving reservations.
 pubDate: 2025-01-08T00:00:00Z

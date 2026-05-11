@@ -1,5 +1,4 @@
 ---
-layout: '@/templates/BlogPostLayout.astro'
 title: Why Your $500 Website Is Costing You Thousands in Lost Revenue
 description: That cheap website might seem like a good deal, but it's probably losing you more money than you saved. Here's the real cost of cutting corners online.
 pubDate: 2025-01-12T00:00:00Z

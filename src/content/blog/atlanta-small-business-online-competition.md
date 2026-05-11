@@ -1,5 +1,4 @@
 ---
-layout: '@/templates/BlogPostLayout.astro'
 title: How Atlanta Small Businesses Can Compete Online Against Big Chains
 description: Big chains have big budgets, but local Atlanta businesses have advantages too. Learn strategies to compete and win online against larger competitors.
 pubDate: 2025-01-10T00:00:00Z

@@ -1,5 +1,4 @@
 ---
-layout: '@/templates/BlogPostLayout.astro'
 title: 7 Questions to Ask Before Hiring a Web Design Agency
 description: Avoid costly mistakes when choosing a web design agency. These 7 questions help you find the right partner for your business website project.
 pubDate: 2025-01-03T00:00:00Z

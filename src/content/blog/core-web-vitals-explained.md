@@ -1,5 +1,4 @@
 ---
-layout: '@/templates/BlogPostLayout.astro'
 title: What Are Core Web Vitals and Why Should You Care?
 description: Google's Core Web Vitals affect your search rankings. Learn what LCP, FID, and CLS mean and how to improve these metrics for your business website.
 pubDate: 2025-01-04T00:00:00Z

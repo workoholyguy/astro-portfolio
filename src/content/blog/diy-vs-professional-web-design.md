@@ -1,5 +1,4 @@
 ---
-layout: '@/templates/BlogPostLayout.astro'
 title: DIY Website vs Professional Web Design - What's Right for Your Business?
 description: Should you build your own website or hire a professional? Compare costs, time investment, and results to make the right choice for your business.
 pubDate: 2025-01-14T00:00:00Z

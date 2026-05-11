@@ -1,5 +1,4 @@
 ---
-layout: '@/templates/BlogPostLayout.astro'
 title: Website Speed - How a Slow Site Loses You Customers (And How to Fix It)
 description: A slow website costs you customers, rankings, and revenue. Learn why speed matters, how to measure it, and practical ways to make your site faster.
 pubDate: 2025-01-07T00:00:00Z

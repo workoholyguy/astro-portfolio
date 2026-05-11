@@ -1,5 +1,4 @@
 ---
-layout: '@/templates/BlogPostLayout.astro'
 title: What to Expect During Your Website Project - A Client's Guide
 description: First time working with a web design agency? Here's what the process looks like from start to finish so you know exactly what to expect.
 pubDate: 2025-01-01T00:00:00Z

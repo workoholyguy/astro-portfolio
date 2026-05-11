@@ -1,5 +1,4 @@
 ---
-layout: '@/templates/BlogPostLayout.astro'
 title: The Complete Local SEO Checklist for Georgia Small Businesses
 description: Rank higher in local search results. This step-by-step local SEO checklist helps Georgia businesses get found by nearby customers on Google.
 pubDate: 2025-01-11T00:00:00Z

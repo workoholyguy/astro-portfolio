@@ -1,23 +1,32 @@
 ---
-import type { MarkdownInstance } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import GradientText from '@/components/ui/GradientText.astro';
-import { getPostSlug, getPublishedPosts, type BlogFrontmatter } from '@/utils/Posts';
 
 type GetStaticPaths = {
   paginate: any;
 };
 
 export async function getStaticPaths({ paginate }: GetStaticPaths) {
-  const allPosts = Object.values(
-    import.meta.glob<MarkdownInstance<BlogFrontmatter>>('./*.md', { eager: true })
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
-  return paginate(getPublishedPosts(allPosts), { pageSize: 6 });
+  return paginate(posts, { pageSize: 6 });
 }
 
-const { page } = Astro.props;
+interface PaginatedPage {
+  data: CollectionEntry<'blog'>[];
+  start: number;
+  end: number;
+  total: number;
+  currentPage: number;
+  lastPage: number;
+  url: { prev?: string; next?: string };
+}
+
+const { page } = Astro.props as { page: PaginatedPage };
 const isFirstPage = page.currentPage === 1;
 const title = isFirstPage
   ? 'AVID TECH USA Blog'
@@ -59,7 +68,7 @@ const description =
       <div class="mb-8 flex flex-col gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between">
         <div>
           <p class="text-sm text-text-subtle">
-            {page.start}-{page.end} of {page.total} articles
+            {page.start + 1}-{page.end + 1} of {page.total} articles
           </p>
           <h2 class="mt-2 text-2xl font-semibold text-text">
             Recent <GradientText>published posts</GradientText>
@@ -73,11 +82,8 @@ const description =
 
       <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {page.data.map((post) => {
-          const slug = getPostSlug(post);
-          const href = `/blog/${slug}`;
-          const formattedDate = new Date(
-            post.frontmatter.pubDate
-          ).toLocaleDateString('en-US', {
+          const href = `/blog/${post.id}`;
+          const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
             year: 'numeric',
             month: 'long',
             day: 'numeric',
@@ -86,11 +92,11 @@ const description =
 
           return (
             <article class="group flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent-primary/40 hover:bg-white/[0.05]">
-              {post.frontmatter.image && (
+              {post.data.image && (
                 <a href={href} class="mb-6 block overflow-hidden rounded-2xl border border-white/10">
                   <img
-                    src={post.frontmatter.image}
-                    alt={post.frontmatter.imageAlt || post.frontmatter.title}
+                    src={post.data.image}
+                    alt={post.data.imageAlt || post.data.title}
                     class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     loading="lazy"
                   />
@@ -98,7 +104,7 @@ const description =
               )}
 
               <div class="mb-4 flex flex-wrap gap-2">
-                {post.frontmatter.tags.slice(0, 3).map((tag) => (
+                {post.data.tags.slice(0, 3).map((tag) => (
                   <span class="rounded-full bg-accent-primary/10 px-3 py-1 text-xs font-medium text-accent-primary">
                     {tag}
                   </span>
@@ -109,12 +115,12 @@ const description =
 
               <h3 class="mb-3 text-2xl font-semibold leading-tight text-text">
                 <a href={href} class="transition-colors hover:text-accent-primary">
-                  {post.frontmatter.title}
+                  {post.data.title}
                 </a>
               </h3>
 
               <p class="mb-6 flex-1 leading-relaxed text-text-muted">
-                {post.frontmatter.description}
+                {post.data.description}
               </p>
 
               <a
